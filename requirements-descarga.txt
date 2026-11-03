@@ -1,0 +1,4 @@
+# Solo para volver a descargar los textos oficiales (legislacion/descargar_textos.py)
+certifi
+beautifulsoup4
+pypdf>=5.0

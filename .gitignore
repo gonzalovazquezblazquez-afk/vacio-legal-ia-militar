@@ -1,0 +1,15 @@
+# Entorno virtual de Python
+.venv/
+__pycache__/
+
+# Claves y secretos: nunca se suben a GitHub
+.env
+.streamlit/secrets.toml
+
+# Descargas en bruto del BOE (se regeneran con legislacion/descargar_textos.py)
+legislacion/descargas/
+
+# Configuración local de Claude Code
+.claude/
+
+.DS_Store
