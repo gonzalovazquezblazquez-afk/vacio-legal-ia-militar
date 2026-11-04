@@ -9,6 +9,7 @@ from pathlib import Path
 from fpdf import FPDF
 from fpdf.fonts import FontFace
 
+from empresas import ACTORES_POR_ID, PELIGROS_POR_ID, RESPUESTAS
 from informe_ia import InformeVacio, comprobar
 from normas import NORMAS, verificar
 from obligaciones import ESTADOS_MILITAR, OBLIGACIONES_POR_ID
@@ -181,6 +182,46 @@ def generar_informe(informe: InformeVacio, titulo: str, validacion: dict | None 
                     f"({OBLIGACIONES_POR_ID[req.inspirado_en].cita.referencia}). Vía: {req.como_adoptarlo}.",
                     size=8, color=GRIS, sangria=4, alto=4)
         pdf.ln(1.5)
+
+    # --- Empresas, Estados y riesgos -------------------------------------------------------------
+    if informe.responsabilidad_si_falla:
+        pdf.seccion("Quién respondería si el sistema causara daños a civiles")
+        pdf.set_font("DejaVu", size=8)
+        pdf.set_text_color(*TINTA)
+        pdf.set_fill_color(255, 255, 255)
+        with pdf.table(col_widths=(42, 34, 98), line_height=4.2, padding=1.2,
+                       borders_layout="HORIZONTAL_LINES", text_align="LEFT",
+                       headings_style=FontFace(emphasis="BOLD", fill_color=(236, 240, 245))) as tabla:
+            cabecera = tabla.row()
+            for t in ("Quién", "En uso militar", "En este caso"):
+                cabecera.cell(t)
+            for r in informe.responsabilidad_si_falla:
+                actor = ACTORES_POR_ID[r.actor]
+                fila = tabla.row()
+                fila.cell(actor.nombre)
+                fila.cell(RESPUESTAS[actor.militar])
+                fila.cell(r.consecuencia)
+
+    for titulo, puntos in (("Cómo respondería la empresa", informe.respuesta_empresa),
+                           ("Cómo responderían los Estados", informe.respuesta_estados)):
+        if puntos:
+            pdf.seccion(titulo)
+            for punto in puntos:
+                pdf.parrafo(f"• {punto}", size=9, sangria=2)
+                pdf.ln(0.5)
+
+    if informe.peligros_internacionales:
+        pdf.seccion("Peligros para la comunidad internacional")
+        for d in informe.peligros_internacionales:
+            if pdf.will_page_break(18):
+                pdf.add_page()
+            peligro = PELIGROS_POR_ID[d.peligro]
+            pdf.etiqueta(peligro.gravedad.upper(), COLOR_GRAVEDAD[peligro.gravedad], ancho=16)
+            pdf.set_font("DejaVu", "B", 9)
+            pdf.set_text_color(*TINTA)
+            pdf.cell(0, 5.5, peligro.nombre, new_x="LMARGIN", new_y="NEXT")
+            pdf.parrafo(d.como_se_manifiesta, size=9, sangria=3)
+            pdf.ln(1.5)
 
     # --- Citas verificadas ---------------------------------------------------------------------
     pdf.seccion("Fundamentos")

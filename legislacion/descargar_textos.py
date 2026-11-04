@@ -8,6 +8,9 @@ Genera legislacion/normas.json con tres normas:
   - PA1: Protocolo Adicional I a los Convenios de Ginebra, tal como lo publicó el BOE al ratificarlo
          España en 1989 (incluye las declaraciones interpretativas de España).
   - CCE: Convenio Marco del Consejo de Europa sobre Inteligencia Artificial (DOUE, copia del BOE).
+  - ER:  Estatuto de Roma de la Corte Penal Internacional (texto consolidado del BOE).
+  - CP:  Código Penal (texto consolidado del BOE; solo los artículos que usa el proyecto).
+  - PC:  Posición Común 2008/944/PESC sobre exportación de tecnología y equipos militares (DOUE, copia del BOE).
   - OMN: Reglamento (UE) 2026/1744 («Ómnibus digital sobre IA»), que modificó el Reglamento de IA en
          julio de 2026 (no toca la exclusión militar del art. 2.3, pero retrasa el calendario del alto
          riesgo y cambia algunos apartados). El BOE publica el Reglamento de IA tal como salió en 2024,
@@ -22,6 +25,7 @@ import json
 import re
 import ssl
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 
@@ -57,11 +61,36 @@ FUENTES = {
         "url": "https://www.boe.es/doue/2026/1744/L00001-00041.pdf",
         "publicacion": "DOUE L 2026/1744, de 24 de julio de 2026 (copia en PDF publicada por el BOE)",
     },
+    "ER": {
+        "nombre": "Estatuto de Roma de la Corte Penal Internacional (1998)",
+        "abreviatura": "Estatuto de Roma",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-10139",
+        "api": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2002-10139/texto",
+        "publicacion": "BOE núm. 126, de 27 de mayo de 2002 (BOE-A-2002-10139), texto consolidado",
+    },
+    "CP": {
+        "nombre": "Código Penal (Ley Orgánica 10/1995, de 23 de noviembre)",
+        "abreviatura": "Código Penal",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+        "api": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-25444/texto",
+        "publicacion": "BOE núm. 281, de 24 de noviembre de 1995 (BOE-A-1995-25444), texto consolidado",
+        # Solo autoría y participación, personas jurídicas y delitos contra personas protegidas en conflicto armado
+        "articulos": ["28", "29", "31 bis", "608", "609", "610", "611", "612", "613", "614", "614 bis", "615 bis"],
+    },
+    "PC": {
+        "nombre": "Posición Común 2008/944/PESC del Consejo, que define las normas comunes que rigen el control de "
+                  "las exportaciones de tecnología y equipos militares",
+        "abreviatura": "Posición Común 2008/944/PESC",
+        "url": "https://www.boe.es/doue/2008/335/L00099-00103.pdf",
+        "publicacion": "DOUE L 335, de 13 de diciembre de 2008 (copia en PDF publicada por el BOE). Texto original: "
+                       "la Decisión (PESC) 2019/1560 lo modificó sin cambiar el criterio 2",
+    },
 }
 
 
 def descargar(url: str) -> bytes:
-    peticion = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    # La API de datos abiertos del BOE solo responde si se pide XML expresamente
+    peticion = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/xml"})
     # certifi aporta los certificados raíz: el Python de macOS no siempre los trae instalados
     contexto = ssl.create_default_context(cafile=certifi.where())
     with urllib.request.urlopen(peticion, timeout=90, context=contexto) as respuesta:
@@ -119,10 +148,26 @@ def trocear_html_boe(html: bytes, *, solo_primer_tratado: bool = False) -> dict:
     return unidades
 
 
+def trocear_xml_consolidado(xml: bytes, articulos: list[str] | None = None) -> dict:
+    """Texto consolidado del BOE (API de datos abiertos): la versión vigente de cada artículo."""
+    unidades: dict = {}
+    for bloque in ET.fromstring(xml).findall("./data/texto/bloque"):
+        articulo = re.match(r"Artículo (\d+(?: bis| ter| quater| quáter)?)\b", bloque.get("titulo") or "")
+        if not articulo or (articulos and articulo.group(1) not in articulos):
+            continue
+        version_vigente = bloque.findall("version")[-1]
+        lineas = [_limpiar("".join(p.itertext())) for p in version_vigente.iter("p")
+                  if p.get("class") not in ("nota_pie", "nota_pie_2")]
+        lineas = [linea for linea in lineas if linea]
+        titulo = lineas.pop(0) if lineas and lineas[0].startswith("Artículo") else f"Artículo {articulo.group(1)}"
+        unidades[f"art-{articulo.group(1)}"] = {"titulo": titulo, "lineas": lineas}
+    return unidades
+
+
 # Encabezados y pies de página que el PDF del DOUE intercala en el texto
 _RUIDO_PDF = re.compile(
     r"^(ES DO L de .*|DO L de .*|\d+/\d+ ELI: .*|ELI: .*|Diario Oficial|de la Unión Europea|ES|Serie L|"
-    r"\d{4}/\d+ \d+\.\d+\.\d{4}|TRADUCCIÓN)$"
+    r"\d{4}/\d+ \d+\.\d+\.\d{4}|TRADUCCIÓN|.*Diario Oficial de la Unión Europea( \d+\.\d+\.\d{4})?)$"
 )
 
 
@@ -150,6 +195,8 @@ def trocear_pdf_doue(pdf: bytes) -> dict:
         nuevo_parrafo = re.match(r"^(\d+\.|[a-z] [A-ZÁÉÍÓÚ]|[a-z] [a-z])", lineas[i]) or not actual
         if nuevo_parrafo:
             actual.append(lineas[i])
+        elif actual[-1].endswith("\xad"):  # guion de corte de palabra al final de la línea
+            actual[-1] = actual[-1][:-1] + lineas[i]
         else:
             actual[-1] += " " + lineas[i]
         i += 1
@@ -160,11 +207,14 @@ if __name__ == "__main__":
     normas = {}
     for clave, datos in FUENTES.items():
         print(f"Descargando {datos['abreviatura']}…")
-        contenido = descargar(datos["url"])
-        if datos["url"].endswith(".pdf"):
+        contenido = descargar(datos.get("api", datos["url"]))
+        if "api" in datos:
+            unidades = trocear_xml_consolidado(contenido, datos.get("articulos"))
+        elif datos["url"].endswith(".pdf"):
             unidades = trocear_pdf_doue(contenido)
         else:
             unidades = trocear_html_boe(contenido, solo_primer_tratado=(clave == "PA1"))
+        datos = {k: v for k, v in datos.items() if k not in ("api", "articulos")}
         normas[clave] = {**datos, "descargado": f"{date.today():%d/%m/%Y}", "unidades": unidades}
         print(f"  {len(unidades)} unidades ({sum(k.startswith('art-') for k in unidades)} artículos)")
     DESTINO.write_text(json.dumps(normas, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

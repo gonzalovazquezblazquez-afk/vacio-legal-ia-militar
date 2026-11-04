@@ -15,8 +15,12 @@ from informe_ia import (LONGITUD_MAXIMA, ErrorAnalisis, InformeVacio, cargar_eje
 from normas import NORMAS, Cita, verificar
 from obligaciones import (CONVENIO_EXCLUYE, ESTADOS_MILITAR, GRUPOS, LO_QUE_QUEDA, OBLIGACIONES,
                           OBLIGACIONES_POR_ID)
+import empresas
 import obligaciones
 import regimen
+from empresas import (ACTORES, ACTORES_POR_ID, CITAS_CIVIL, CONCLUSION_ESCENARIO, CONTEXTO_SECTOR, ESCENARIO, PELIGROS,
+                      PELIGROS_POR_ID, REACCIONES,
+                      RESPUESTAS)
 from regimen import CCE_3_4, EXCEPCIONES, NOMBRES_FINES, Hechos, Resultado, con_fines, navegar
 
 REPOSITORIO = "https://github.com/gonzalovazquezblazquez-afk/vacio-legal-ia-militar"
@@ -24,6 +28,7 @@ ICONO_CATEGORIA = {"fuera": "⚪", "prohibido": "⛔", "excepcion_autorizada": "
                    "posible_excepcion_6_3": "🟡", "minimo": "🟢"}
 CAJA_CATEGORIA = {"fuera": st.info, "prohibido": st.error, "excepcion_autorizada": st.warning,
                   "alto_riesgo": st.warning, "posible_excepcion_6_3": st.warning, "minimo": st.success}
+ICONO_RESPUESTA = {"si": "✅", "solo_dolo": "⚠️", "indirecto": "〰️", "no": "❌"}
 ICONO_MILITAR = {"no": "❌", "indirecto": "〰️", "parcial": "🟡"}
 GRAVEDAD = {"alta": "🔴 Alta", "media": "🟡 Media", "baja": "🔵 Baja"}
 CAJA_GRAVEDAD = {"alta": st.error, "media": st.warning, "baja": st.info}
@@ -89,8 +94,9 @@ st.warning(
     icon="⚖️",
 )
 
-tab_navegador, tab_comparador, tab_informe, tab_fuentes = st.tabs(
-    ["🧭 Navegador del régimen jurídico", "⚖️ Lo que desaparece", "🤖 Informe del vacío", "📚 Fuentes y límites"])
+tab_navegador, tab_comparador, tab_empresas, tab_informe, tab_fuentes = st.tabs(
+    ["🧭 Navegador del régimen jurídico", "⚖️ Lo que desaparece", "🏢 Empresas, Estados y riesgos",
+     "🤖 Informe del vacío", "📚 Fuentes y límites"])
 
 # --- 1. Navegador ------------------------------------------------------------------------------
 
@@ -268,6 +274,32 @@ def mostrar_informe(informe: InformeVacio):
         st.markdown(f"**{i}. {req.requisito}**  \nInspirado en: *{obligacion.nombre}* "
                     f"({obligacion.cita.referencia}). Vía: {req.como_adoptarlo}.")
 
+    if informe.responsabilidad_si_falla:
+        st.markdown("#### Quién respondería si el sistema causara daños a civiles")
+        st.dataframe(pd.DataFrame([{
+            "Quién": ACTORES_POR_ID[r.actor].nombre,
+            "En general": f"{ICONO_RESPUESTA[ACTORES_POR_ID[r.actor].militar]} "
+                          f"{RESPUESTAS[ACTORES_POR_ID[r.actor].militar]}",
+            "En este caso": r.consecuencia,
+        } for r in informe.responsabilidad_si_falla]), hide_index=True, width="stretch")
+
+    col_empresa, col_estados = st.columns(2, gap="large")
+    with col_empresa:
+        st.markdown("#### 🏢 Cómo respondería la empresa")
+        for punto in informe.respuesta_empresa:
+            st.markdown(f"- {punto}")
+    with col_estados:
+        st.markdown("#### 🏛️ Cómo responderían los Estados")
+        for punto in informe.respuesta_estados:
+            st.markdown(f"- {punto}")
+
+    if informe.peligros_internacionales:
+        st.markdown("#### Peligros para la comunidad internacional")
+        for d in informe.peligros_internacionales:
+            peligro = PELIGROS_POR_ID[d.peligro]
+            CAJA_GRAVEDAD[peligro.gravedad](f"**{GRAVEDAD[peligro.gravedad]} · {peligro.nombre}**\n\n"
+                                            f"{d.como_se_manifiesta}")
+
     st.markdown(f"#### Fundamentos: {comprobacion.citas_verificadas}/{comprobacion.citas_total} citas "
                 "comprobadas en el texto oficial")
     for c in informe.citas:
@@ -331,10 +363,55 @@ with tab_informe:
         else:
             mostrar_informe(informe)
 
+# --- Empresas, Estados y riesgos ---------------------------------------------------------------
+
+with tab_empresas:
+    st.write("Hasta aquí, el vacío visto desde la ley. Aquí, visto desde quienes actúan dentro de él: **las "
+             "empresas que desarrollan IA militar y los Estados que la usan**. La empresa del escenario es "
+             "ficticia; las reales aparecen al final solo como contexto.")
+
+    st.markdown("#### 1. El escenario: la máquina se equivoca")
+    st.info(ESCENARIO, icon="🚌")
+
+    st.markdown("#### 2. ¿Quién responde?")
+    st.dataframe(pd.DataFrame([{
+        "Quién": a.nombre,
+        "En uso militar": f"{ICONO_RESPUESTA[a.militar]} {RESPUESTAS[a.militar]}",
+        "Si el mismo error ocurriera en salvamento (uso civil)": a.civil,
+    } for a in ACTORES]), hide_index=True, width="stretch")
+    for a in ACTORES:
+        with st.expander(f"{ICONO_RESPUESTA[a.militar]} {a.nombre}: {RESPUESTAS[a.militar].lower()}"):
+            st.write(a.explicacion)
+            for c in a.citas:
+                mostrar_cita(c)
+    st.warning(CONCLUSION_ESCENARIO, icon="⚖️")
+    mostrar_citas(CITAS_CIVIL, "Lo que se activaría en uso civil")
+
+    st.markdown("#### 3. Cómo responderían la empresa y los Estados")
+    col_empresa, col_estados = st.columns(2, gap="large")
+    for columna, quien, titulo in ((col_empresa, "empresa", "🏢 La empresa"), (col_estados, "estados", "🏛️ Los Estados")):
+        with columna:
+            st.markdown(f"**{titulo}**")
+            for r in (r for r in REACCIONES if r.quien == quien):
+                st.markdown(f"**{r.titulo}.** {r.explicacion}")
+                if r.citas:
+                    mostrar_citas(r.citas)
+
+    st.markdown("#### 4. El peligro para la comunidad internacional")
+    st.caption("Análisis propio a partir de las normas citadas: son riesgos, no hechos comprobados.")
+    for p in PELIGROS:
+        CAJA_GRAVEDAD[p.gravedad](f"**{GRAVEDAD[p.gravedad]} · {p.nombre}**\n\n{p.explicacion}")
+        mostrar_citas(p.citas)
+
+    st.markdown("#### Contexto real del sector")
+    st.caption("Hechos públicos para situar el análisis. No se atribuye ninguna responsabilidad a estas empresas.")
+    for nombre, texto, url in CONTEXTO_SECTOR:
+        st.markdown(f"- **{nombre}.** {texto} ([fuente]({url}))")
+
 # --- 4. Fuentes y límites ----------------------------------------------------------------------
 
 with tab_fuentes:
-    todas = regimen.TODAS_LAS_CITAS + obligaciones.TODAS_LAS_CITAS + [
+    todas = regimen.TODAS_LAS_CITAS + obligaciones.TODAS_LAS_CITAS + empresas.TODAS_LAS_CITAS + [
         c.cita for informe in informes_de_ejemplo().values() for c in informe.citas]
     verificadas = sum(verificar(c).ok for c in todas)
     st.metric("Citas del proyecto comprobadas palabra por palabra", f"{verificadas}/{len(todas)}")

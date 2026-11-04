@@ -3,129 +3,712 @@
   "fuera_de_alcance": false,
   "motivo_fuera_de_alcance": "",
   "resumen_sistema": "VIGÍA detecta personas y vehículos en el vídeo de drones de reconocimiento y los muestra a analistas de inteligencia durante un conflicto armado internacional. No controla ningún arma, pero sus detecciones alimentan informes que pueden influir en decisiones militares, en una zona donde conviven civiles y combatientes.",
-  "hechos": {"fines": ["militar"], "identificacion_biometrica": false, "tiempo_real": false, "espacio_publico": true, "excepcion_policial": "ninguna", "emergencias": false, "policial_anexo_iii_6": false, "tarea_preparatoria": false},
+  "hechos": {
+   "fines": [
+    "militar"
+   ],
+   "identificacion_biometrica": false,
+   "tiempo_real": false,
+   "espacio_publico": true,
+   "excepcion_policial": "ninguna",
+   "emergencias": false,
+   "policial_anexo_iii_6": false,
+   "tarea_preparatoria": false
+  },
   "uso_civil_equivalente": "Salvamento marítimo: la misma tecnología usada para detectar náufragos y priorizar el envío de unidades de rescate",
-  "hechos_uso_civil": {"fines": ["civil"], "identificacion_biometrica": false, "tiempo_real": false, "espacio_publico": true, "excepcion_policial": "ninguna", "emergencias": true, "policial_anexo_iii_6": false, "tarea_preparatoria": false},
+  "hechos_uso_civil": {
+   "fines": [
+    "civil"
+   ],
+   "identificacion_biometrica": false,
+   "tiempo_real": false,
+   "espacio_publico": true,
+   "excepcion_policial": "ninguna",
+   "emergencias": true,
+   "policial_anexo_iii_6": false,
+   "tarea_preparatoria": false
+  },
   "clasificacion_civil": "alto_riesgo",
   "explicacion_clasificacion": "En salvamento, la misma tecnología sirve para priorizar el envío de servicios de primera intervención en emergencias, uno de los usos del anexo III (punto 5, letra d)), así que sería un sistema de alto riesgo (art. 6.2). Usado exclusivamente por el ejército, el mismo sistema queda fuera del Reglamento (art. 2.3), aunque la tecnología sea idéntica.",
   "obligaciones_perdidas": [
-   {"obligacion": "datos", "consecuencia": "Nadie está obligado a comprobar si VIGÍA detecta peor a ciertas personas (por su ropa, postura o entorno) ni si confunde con más frecuencia a civiles con combatientes."},
-   {"obligacion": "precision", "consecuencia": "No hay que medir ni declarar cuánto acierta el sistema en escenas mixtas de civiles y combatientes, de noche o con mal tiempo."},
-   {"obligacion": "registros", "consecuencia": "No queda constancia obligatoria de qué detecciones vieron los analistas ni con qué grado de confianza, lo que impide reconstruir después cómo se llegó a una decisión."},
-   {"obligacion": "supervision_humana", "consecuencia": "El sistema no tiene que diseñarse para que el analista entienda sus límites y evite fiarse en exceso de lo que marca la pantalla."},
-   {"obligacion": "transparencia", "consecuencia": "No hay obligación de dar instrucciones de uso que expliquen las limitaciones del sistema a quienes lo manejan."},
-   {"obligacion": "gestion_riesgos", "consecuencia": "Los riesgos del sistema no se evalúan de forma continua durante su vida útil; como mucho, una revisión jurídica puntual si el Estado considera que es un medio de guerra."},
-   {"obligacion": "incidentes", "consecuencia": "Si un error de VIGÍA contribuye a un daño a civiles, no hay obligación de notificarlo como fallo del sistema ni de corregirlo."}
+   {
+    "obligacion": "datos",
+    "consecuencia": "Nadie está obligado a comprobar si VIGÍA detecta peor a ciertas personas (por su ropa, postura o entorno) ni si confunde con más frecuencia a civiles con combatientes."
+   },
+   {
+    "obligacion": "precision",
+    "consecuencia": "No hay que medir ni declarar cuánto acierta el sistema en escenas mixtas de civiles y combatientes, de noche o con mal tiempo."
+   },
+   {
+    "obligacion": "registros",
+    "consecuencia": "No queda constancia obligatoria de qué detecciones vieron los analistas ni con qué grado de confianza, lo que impide reconstruir después cómo se llegó a una decisión."
+   },
+   {
+    "obligacion": "supervision_humana",
+    "consecuencia": "El sistema no tiene que diseñarse para que el analista entienda sus límites y evite fiarse en exceso de lo que marca la pantalla."
+   },
+   {
+    "obligacion": "transparencia",
+    "consecuencia": "No hay obligación de dar instrucciones de uso que expliquen las limitaciones del sistema a quienes lo manejan."
+   },
+   {
+    "obligacion": "gestion_riesgos",
+    "consecuencia": "Los riesgos del sistema no se evalúan de forma continua durante su vida útil; como mucho, una revisión jurídica puntual si el Estado considera que es un medio de guerra."
+   },
+   {
+    "obligacion": "incidentes",
+    "consecuencia": "Si un error de VIGÍA contribuye a un daño a civiles, no hay obligación de notificarlo como fallo del sistema ni de corregirlo."
+   }
   ],
   "riesgos_sin_cubrir": [
-   {"riesgo": "Que una detección errónea lleve a tratar a civiles como objetivo militar", "gravedad": "alta", "principio_afectado": "distincion", "explicacion": "El principio de distinción obliga a quienes deciden, pero ninguna norma obliga a medir cuántas veces el sistema confunde civiles con combatientes ni a advertirlo a los analistas."},
-   {"riesgo": "Exceso de confianza de los analistas en lo que marca el sistema (sesgo de automatización)", "gravedad": "alta", "principio_afectado": "precauciones", "explicacion": "El art. 57 exige hacer todo lo factible para verificar el objetivo, pero no regula cómo se presenta la información de una máquina ni el riesgo de aceptarla sin revisarla."},
-   {"riesgo": "No poder reconstruir qué información dio el sistema", "gravedad": "media", "principio_afectado": "responsabilidad", "explicacion": "Las decisiones de los mandos se juzgan según la información disponible en ese momento y la responsabilidad de los superiores depende de lo que sabían; sin registros, esa información se pierde."},
-   {"riesgo": "Que nadie revise jurídicamente el sistema antes de usarlo", "gravedad": "media", "principio_afectado": "otro", "explicacion": "VIGÍA no es un arma. Si el Estado no lo considera un «medio o método de guerra», puede quedar fuera de la revisión del art. 36."}
+   {
+    "riesgo": "Que una detección errónea lleve a tratar a civiles como objetivo militar",
+    "gravedad": "alta",
+    "principio_afectado": "distincion",
+    "explicacion": "El principio de distinción obliga a quienes deciden, pero ninguna norma obliga a medir cuántas veces el sistema confunde civiles con combatientes ni a advertirlo a los analistas."
+   },
+   {
+    "riesgo": "Exceso de confianza de los analistas en lo que marca el sistema (sesgo de automatización)",
+    "gravedad": "alta",
+    "principio_afectado": "precauciones",
+    "explicacion": "El art. 57 exige hacer todo lo factible para verificar el objetivo, pero no regula cómo se presenta la información de una máquina ni el riesgo de aceptarla sin revisarla."
+   },
+   {
+    "riesgo": "No poder reconstruir qué información dio el sistema",
+    "gravedad": "media",
+    "principio_afectado": "responsabilidad",
+    "explicacion": "Las decisiones de los mandos se juzgan según la información disponible en ese momento y la responsabilidad de los superiores depende de lo que sabían; sin registros, esa información se pierde."
+   },
+   {
+    "riesgo": "Que nadie revise jurídicamente el sistema antes de usarlo",
+    "gravedad": "media",
+    "principio_afectado": "otro",
+    "explicacion": "VIGÍA no es un arma. Si el Estado no lo considera un «medio o método de guerra», puede quedar fuera de la revisión del art. 36."
+   }
   ],
   "requisitos_voluntarios": [
-   {"requisito": "Guardar automáticamente cada detección mostrada a los analistas, con su porcentaje de confianza, la versión del modelo y la hora", "inspirado_en": "registros", "como_adoptarlo": "Como condición del contrato de adquisición y de la revisión del art. 36 del Protocolo I, extendida a los sistemas de apoyo a la decisión"},
-   {"requisito": "Probar el sistema antes de desplegarlo en escenas con civiles y combatientes y documentar sus errores por tipo de persona y de entorno", "inspirado_en": "datos", "como_adoptarlo": "Dentro de la revisión jurídica del art. 36, con participación de los asesores jurídicos del art. 82"},
-   {"requisito": "Que ninguna detección pase a un informe sin que un analista confirme la imagen original, y formación específica sobre el sesgo de automatización", "inspirado_en": "supervision_humana", "como_adoptarlo": "Norma interna de las fuerzas armadas (procedimiento operativo), inspirada en el art. 14.4 del Reglamento de IA"},
-   {"requisito": "Declarar el nivel de precisión del sistema y sus límites (de noche, con mal tiempo, entre multitudes) y mostrarlo en pantalla", "inspirado_en": "precision", "como_adoptarlo": "En las instrucciones de uso exigidas en el contrato de adquisición"},
-   {"requisito": "Un canal interno para comunicar los errores del sistema que hayan podido afectar a civiles, y revisarlos", "inspirado_en": "incidentes", "como_adoptarlo": "Norma interna, vinculada al deber de los jefes militares de impedir y denunciar infracciones (art. 87 del Protocolo I)"}
+   {
+    "requisito": "Guardar automáticamente cada detección mostrada a los analistas, con su porcentaje de confianza, la versión del modelo y la hora",
+    "inspirado_en": "registros",
+    "como_adoptarlo": "Como condición del contrato de adquisición y de la revisión del art. 36 del Protocolo I, extendida a los sistemas de apoyo a la decisión"
+   },
+   {
+    "requisito": "Probar el sistema antes de desplegarlo en escenas con civiles y combatientes y documentar sus errores por tipo de persona y de entorno",
+    "inspirado_en": "datos",
+    "como_adoptarlo": "Dentro de la revisión jurídica del art. 36, con participación de los asesores jurídicos del art. 82"
+   },
+   {
+    "requisito": "Que ninguna detección pase a un informe sin que un analista confirme la imagen original, y formación específica sobre el sesgo de automatización",
+    "inspirado_en": "supervision_humana",
+    "como_adoptarlo": "Norma interna de las fuerzas armadas (procedimiento operativo), inspirada en el art. 14.4 del Reglamento de IA"
+   },
+   {
+    "requisito": "Declarar el nivel de precisión del sistema y sus límites (de noche, con mal tiempo, entre multitudes) y mostrarlo en pantalla",
+    "inspirado_en": "precision",
+    "como_adoptarlo": "En las instrucciones de uso exigidas en el contrato de adquisición"
+   },
+   {
+    "requisito": "Un canal interno para comunicar los errores del sistema que hayan podido afectar a civiles, y revisarlos",
+    "inspirado_en": "incidentes",
+    "como_adoptarlo": "Norma interna, vinculada al deber de los jefes militares de impedir y denunciar infracciones (art. 87 del Protocolo I)"
+   }
   ],
   "citas": [
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "2", "apartado": "3", "letra": "", "texto": "se introduzcan en el mercado, se pongan en servicio o se utilicen, con o sin modificaciones, exclusivamente con fines militares, de defensa o de seguridad nacional"}, "para_que": "Exclusión del uso militar del Reglamento de IA."},
-   {"cita": {"norma": "RIA", "tipo": "considerando", "numero": "24", "apartado": "", "letra": "", "texto": "es el marco jurídico más adecuado para la regulación de los sistemas de IA en el contexto del uso de la fuerza letal"}, "para_que": "El Reglamento remite al Derecho internacional público."},
-   {"cita": {"norma": "RIA", "tipo": "anexo", "numero": "III", "apartado": "5", "letra": "d", "texto": "para el envío o el establecimiento de prioridades en el envío de servicios de primera intervención en situaciones de emergencia"}, "para_que": "El uso civil equivalente (salvamento) sería de alto riesgo."},
-   {"cita": {"norma": "PA1", "tipo": "articulo", "numero": "36", "apartado": "", "letra": "", "texto": "nuevos medios o métodos de guerra, tendrá la obligación de determinar si su empleo, en ciertas condiciones o en todas las circunstancias, estaría prohibido"}, "para_que": "La revisión jurídica de armas y medios nuevos es la vía para exigir requisitos."},
-   {"cita": {"norma": "PA1", "tipo": "articulo", "numero": "48", "apartado": "", "letra": "", "texto": "harán distinción en todo momento entre población civil y combatientes"}, "para_que": "Principio de distinción, afectado por los errores de detección."},
-   {"cita": {"norma": "PA1", "tipo": "articulo", "numero": "57", "apartado": "2", "letra": "a", "texto": "hacer todo lo que sea factible para verificar que los objetivos que se proyecta atacar no son personas civiles ni bienes de carácter civil"}, "para_que": "Precauciones: la verificación corresponde a las personas."},
-   {"cita": {"norma": "PA1", "tipo": "preambulo", "numero": "", "apartado": "", "letra": "", "texto": "no puede necesariamente ser tomada más que sobre la base de informaciones pertinentes disponibles en el momento considerado"}, "para_que": "Declaración de España: importa qué información tenía el mando, y hoy esa información puede venir de una IA."},
-   {"cita": {"norma": "PA1", "tipo": "articulo", "numero": "86", "apartado": "2", "letra": "", "texto": "si éstos sabían o poseían información que les permitiera concluir"}, "para_que": "Responsabilidad de los superiores, que depende de la información disponible."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "12", "apartado": "1", "letra": "", "texto": "permitirán técnicamente el registro automático de acontecimientos"}, "para_que": "Obligación de registros que se pierde en uso militar."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "14", "apartado": "4", "letra": "b", "texto": "ser conscientes de la posible tendencia a confiar automáticamente o en exceso en los resultados de salida generados por un sistema de IA de alto riesgo («sesgo de automatización»)"}, "para_que": "Modelo para un requisito voluntario contra el sesgo de automatización."},
-   {"cita": {"norma": "CCE", "tipo": "articulo", "numero": "3", "apartado": "4", "letra": "", "texto": "No entran en el ámbito de aplicación del presente Convenio las materias relativas a la defensa nacional."}, "para_que": "El Convenio del Consejo de Europa tampoco cubre este uso."}
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "2",
+     "apartado": "3",
+     "letra": "",
+     "texto": "se introduzcan en el mercado, se pongan en servicio o se utilicen, con o sin modificaciones, exclusivamente con fines militares, de defensa o de seguridad nacional"
+    },
+    "para_que": "Exclusión del uso militar del Reglamento de IA."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "considerando",
+     "numero": "24",
+     "apartado": "",
+     "letra": "",
+     "texto": "es el marco jurídico más adecuado para la regulación de los sistemas de IA en el contexto del uso de la fuerza letal"
+    },
+    "para_que": "El Reglamento remite al Derecho internacional público."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "anexo",
+     "numero": "III",
+     "apartado": "5",
+     "letra": "d",
+     "texto": "para el envío o el establecimiento de prioridades en el envío de servicios de primera intervención en situaciones de emergencia"
+    },
+    "para_que": "El uso civil equivalente (salvamento) sería de alto riesgo."
+   },
+   {
+    "cita": {
+     "norma": "PA1",
+     "tipo": "articulo",
+     "numero": "36",
+     "apartado": "",
+     "letra": "",
+     "texto": "nuevos medios o métodos de guerra, tendrá la obligación de determinar si su empleo, en ciertas condiciones o en todas las circunstancias, estaría prohibido"
+    },
+    "para_que": "La revisión jurídica de armas y medios nuevos es la vía para exigir requisitos."
+   },
+   {
+    "cita": {
+     "norma": "PA1",
+     "tipo": "articulo",
+     "numero": "48",
+     "apartado": "",
+     "letra": "",
+     "texto": "harán distinción en todo momento entre población civil y combatientes"
+    },
+    "para_que": "Principio de distinción, afectado por los errores de detección."
+   },
+   {
+    "cita": {
+     "norma": "PA1",
+     "tipo": "articulo",
+     "numero": "57",
+     "apartado": "2",
+     "letra": "a",
+     "texto": "hacer todo lo que sea factible para verificar que los objetivos que se proyecta atacar no son personas civiles ni bienes de carácter civil"
+    },
+    "para_que": "Precauciones: la verificación corresponde a las personas."
+   },
+   {
+    "cita": {
+     "norma": "PA1",
+     "tipo": "preambulo",
+     "numero": "",
+     "apartado": "",
+     "letra": "",
+     "texto": "no puede necesariamente ser tomada más que sobre la base de informaciones pertinentes disponibles en el momento considerado"
+    },
+    "para_que": "Declaración de España: importa qué información tenía el mando, y hoy esa información puede venir de una IA."
+   },
+   {
+    "cita": {
+     "norma": "PA1",
+     "tipo": "articulo",
+     "numero": "86",
+     "apartado": "2",
+     "letra": "",
+     "texto": "si éstos sabían o poseían información que les permitiera concluir"
+    },
+    "para_que": "Responsabilidad de los superiores, que depende de la información disponible."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "12",
+     "apartado": "1",
+     "letra": "",
+     "texto": "permitirán técnicamente el registro automático de acontecimientos"
+    },
+    "para_que": "Obligación de registros que se pierde en uso militar."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "14",
+     "apartado": "4",
+     "letra": "b",
+     "texto": "ser conscientes de la posible tendencia a confiar automáticamente o en exceso en los resultados de salida generados por un sistema de IA de alto riesgo («sesgo de automatización»)"
+    },
+    "para_que": "Modelo para un requisito voluntario contra el sesgo de automatización."
+   },
+   {
+    "cita": {
+     "norma": "CCE",
+     "tipo": "articulo",
+     "numero": "3",
+     "apartado": "4",
+     "letra": "",
+     "texto": "No entran en el ámbito de aplicación del presente Convenio las materias relativas a la defensa nacional."
+    },
+    "para_que": "El Convenio del Consejo de Europa tampoco cubre este uso."
+   },
+   {
+    "cita": {
+     "norma": "ER",
+     "tipo": "articulo",
+     "numero": "30",
+     "apartado": "1",
+     "letra": "",
+     "texto": "una persona será penalmente responsable y podrá ser penada por un crimen de la competencia de la Corte únicamente si los elementos materiales del crimen se realizan con intención y conocimiento"
+    },
+    "para_que": "Sin intención, el error del analista no es un crimen de guerra."
+   },
+   {
+    "cita": {
+     "norma": "ER",
+     "tipo": "articulo",
+     "numero": "25",
+     "apartado": "1",
+     "letra": "",
+     "texto": "la Corte tendrá competencia respecto de las personas naturales"
+    },
+    "para_que": "La empresa como tal no puede ser juzgada por la Corte Penal Internacional."
+   },
+   {
+    "cita": {
+     "norma": "CP",
+     "tipo": "articulo",
+     "numero": "31 bis",
+     "apartado": "1",
+     "letra": "",
+     "texto": "En los supuestos previstos en este Código, las personas jurídicas serán penalmente responsables"
+    },
+    "para_que": "En España la empresa solo responde penalmente en los casos previstos, que no incluyen estos delitos."
+   },
+   {
+    "cita": {
+     "norma": "PA1",
+     "tipo": "articulo",
+     "numero": "91",
+     "apartado": "",
+     "letra": "",
+     "texto": "Será responsable de todos los actos cometidos por las personas que formen parte de sus fuerzas armadas"
+    },
+    "para_que": "El Estado responde por sus fuerzas armadas."
+   }
   ],
   "dudas_para_revision": [
    "Comprobar si el Estado considera VIGÍA un «medio o método de guerra» sometido a la revisión del art. 36: no hay un criterio uniforme.",
    "Si la empresa vende también VIGÍA para usos civiles, sería un sistema de uso dual y el proveedor sí estaría sujeto al Reglamento (considerando 24), aunque el uso del ejército siga fuera.",
    "Valorar el alcance de la declaración de España según la cual el Protocolo I se aplica exclusivamente a las armas convencionales.",
    "Las fechas de aplicación del alto riesgo cambiaron con el Ómnibus digital sobre IA (Reglamento (UE) 2026/1744): comprobar el texto consolidado."
+  ],
+  "responsabilidad_si_falla": [
+   {
+    "actor": "estado",
+    "consecuencia": "Respondería ante otros Estados por los actos de sus fuerzas armadas y podría tener que indemnizar, pero nada le obliga a explicar cómo falló VIGÍA."
+   },
+   {
+    "actor": "mando",
+    "consecuencia": "Solo respondería si sabía o debía saber que las detecciones llevaban a atacar a civiles y no lo impidió."
+   },
+   {
+    "actor": "analista",
+    "consecuencia": "Si confió de buena fe en una detección errónea, lo normal es que no haya crimen: falta la intención."
+   },
+   {
+    "actor": "empresa",
+    "consecuencia": "Quedaría prácticamente fuera: sin obligaciones de IA en uso militar, fuera de la Corte Penal Internacional y sin responsabilidad penal como persona jurídica por estos delitos en España."
+   },
+   {
+    "actor": "directivos",
+    "consecuencia": "Solo si hubieran vendido o adaptado el sistema sabiendo, o con el propósito, de que se usaría contra civiles."
+   }
+  ],
+  "respuesta_empresa": [
+   "Mantener VIGÍA como producto exclusivamente militar le evita las obligaciones del Reglamento de IA.",
+   "Ofrecer registros y confirmación humana como opción contratable puede convertirse en argumento de venta ante clientes democráticos.",
+   "Previsiblemente incluirá cláusulas que limiten el uso permitido y trasladen al Estado la responsabilidad por el uso final."
+  ],
+  "respuesta_estados": [
+   "Pueden someter VIGÍA a la revisión del art. 36 aunque no sea un arma y exigir en ella registros y pruebas de sesgos.",
+   "Pueden convertir su deber de «respetar y hacer respetar» el Protocolo I en requisitos de contratación para los proveedores.",
+   "Es probable que invoquen la seguridad nacional para no revelar qué sistemas usan ni cómo fallan."
+  ],
+  "peligros_internacionales": [
+   {
+    "peligro": "hueco_responsabilidad",
+    "como_se_manifiesta": "Un error de VIGÍA puede causar víctimas civiles sin que ninguna persona ni la empresa respondan penalmente."
+   },
+   {
+    "peligro": "distincion",
+    "como_se_manifiesta": "Si VIGÍA confunde sistemáticamente un tipo de vehículo civil con uno militar, el error se repetirá en cada misión."
+   },
+   {
+    "peligro": "opacidad",
+    "como_se_manifiesta": "Sin registros obligatorios, ni siquiera el propio Estado podría reconstruir después qué mostró el sistema."
+   },
+   {
+    "peligro": "proliferacion",
+    "como_se_manifiesta": "El mismo software puede venderse a ejércitos con menos garantías; el control europeo de exportaciones solo obliga a los Estados de la UE."
+   }
   ]
  },
  "salvamento": {
   "fuera_de_alcance": false,
   "motivo_fuera_de_alcance": "",
   "resumen_sistema": "VIGÍA detecta personas en el agua y embarcaciones pequeñas en el vídeo de drones de salvamento marítimo, las ordena por urgencia y propone qué unidad de rescate enviar primero. El coordinador de guardia decide el envío. No identifica a las personas.",
-  "hechos": {"fines": ["civil"], "identificacion_biometrica": false, "tiempo_real": false, "espacio_publico": true, "excepcion_policial": "ninguna", "emergencias": true, "policial_anexo_iii_6": false, "tarea_preparatoria": false},
+  "hechos": {
+   "fines": [
+    "civil"
+   ],
+   "identificacion_biometrica": false,
+   "tiempo_real": false,
+   "espacio_publico": true,
+   "excepcion_policial": "ninguna",
+   "emergencias": true,
+   "policial_anexo_iii_6": false,
+   "tarea_preparatoria": false
+  },
   "uso_civil_equivalente": "El mismo: salvamento marítimo",
-  "hechos_uso_civil": {"fines": ["civil"], "identificacion_biometrica": false, "tiempo_real": false, "espacio_publico": true, "excepcion_policial": "ninguna", "emergencias": true, "policial_anexo_iii_6": false, "tarea_preparatoria": false},
+  "hechos_uso_civil": {
+   "fines": [
+    "civil"
+   ],
+   "identificacion_biometrica": false,
+   "tiempo_real": false,
+   "espacio_publico": true,
+   "excepcion_policial": "ninguna",
+   "emergencias": true,
+   "policial_anexo_iii_6": false,
+   "tarea_preparatoria": false
+  },
   "clasificacion_civil": "alto_riesgo",
   "explicacion_clasificacion": "El sistema se usa para priorizar el envío de servicios de primera intervención en emergencias, uno de los usos del anexo III (punto 5, letra d)), así que es de alto riesgo (art. 6.2). No parece aplicable la excepción del art. 6.3, porque la propuesta influye directamente en qué unidad se envía primero. Sus obligaciones de alto riesgo se aplican desde el 2 de diciembre de 2027.",
   "obligaciones_perdidas": [
-   {"obligacion": "gestion_riesgos", "consecuencia": "Si la armada usara el mismo sistema solo con fines militares, desaparecería la evaluación continua de sus riesgos."},
-   {"obligacion": "datos", "consecuencia": "Se perdería la obligación de revisar si el sistema detecta peor a algunas personas o en ciertas condiciones del mar."},
-   {"obligacion": "registros", "consecuencia": "Dejaría de ser obligatorio guardar qué detecciones y propuestas hizo el sistema en cada operación."},
-   {"obligacion": "supervision_humana", "consecuencia": "El coordinador ya no tendría garantizadas, por ley, herramientas para entender y descartar las propuestas del sistema."},
-   {"obligacion": "impacto_derechos", "consecuencia": "Como organismo público, el servicio de salvamento debe evaluar el impacto en derechos fundamentales; el ejército no tendría que hacerlo."},
-   {"obligacion": "incidentes", "consecuencia": "Un fallo grave (por ejemplo, no detectar a un náufrago) dejaría de tener que notificarse a la autoridad."}
+   {
+    "obligacion": "gestion_riesgos",
+    "consecuencia": "Si la armada usara el mismo sistema solo con fines militares, desaparecería la evaluación continua de sus riesgos."
+   },
+   {
+    "obligacion": "datos",
+    "consecuencia": "Se perdería la obligación de revisar si el sistema detecta peor a algunas personas o en ciertas condiciones del mar."
+   },
+   {
+    "obligacion": "registros",
+    "consecuencia": "Dejaría de ser obligatorio guardar qué detecciones y propuestas hizo el sistema en cada operación."
+   },
+   {
+    "obligacion": "supervision_humana",
+    "consecuencia": "El coordinador ya no tendría garantizadas, por ley, herramientas para entender y descartar las propuestas del sistema."
+   },
+   {
+    "obligacion": "impacto_derechos",
+    "consecuencia": "Como organismo público, el servicio de salvamento debe evaluar el impacto en derechos fundamentales; el ejército no tendría que hacerlo."
+   },
+   {
+    "obligacion": "incidentes",
+    "consecuencia": "Un fallo grave (por ejemplo, no detectar a un náufrago) dejaría de tener que notificarse a la autoridad."
+   }
   ],
   "riesgos_sin_cubrir": [
-   {"riesgo": "Que el sistema pase de rescatar a vigilar sin revisión jurídica", "gravedad": "media", "principio_afectado": "otro", "explicacion": "Si la misma tecnología se reutiliza para reconocimiento militar, ese uso queda fuera del Reglamento y puede que tampoco se revise con el art. 36, porque no es un arma."},
-   {"riesgo": "Errores de detección en escenas con civiles si se usa en un conflicto", "gravedad": "alta", "principio_afectado": "distincion", "explicacion": "Un sistema entrenado para encontrar náufragos no está probado para distinguir civiles de combatientes, y ninguna norma obliga a probarlo antes de ese nuevo uso."}
+   {
+    "riesgo": "Que el sistema pase de rescatar a vigilar sin revisión jurídica",
+    "gravedad": "media",
+    "principio_afectado": "otro",
+    "explicacion": "Si la misma tecnología se reutiliza para reconocimiento militar, ese uso queda fuera del Reglamento y puede que tampoco se revise con el art. 36, porque no es un arma."
+   },
+   {
+    "riesgo": "Errores de detección en escenas con civiles si se usa en un conflicto",
+    "gravedad": "alta",
+    "principio_afectado": "distincion",
+    "explicacion": "Un sistema entrenado para encontrar náufragos no está probado para distinguir civiles de combatientes, y ninguna norma obliga a probarlo antes de ese nuevo uso."
+   }
   ],
   "requisitos_voluntarios": [
-   {"requisito": "Aprovechar la documentación técnica y los registros del uso civil como base de la revisión jurídica si el sistema se reutiliza con fines militares", "inspirado_en": "documentacion", "como_adoptarlo": "Dentro de la revisión del art. 36 del Protocolo I o en el contrato de cesión del sistema a las fuerzas armadas"},
-   {"requisito": "Exigir nuevas pruebas de precisión y sesgos antes de usarlo en un entorno distinto del mar", "inspirado_en": "precision", "como_adoptarlo": "Norma interna del organismo que reutilice el sistema"}
+   {
+    "requisito": "Aprovechar la documentación técnica y los registros del uso civil como base de la revisión jurídica si el sistema se reutiliza con fines militares",
+    "inspirado_en": "documentacion",
+    "como_adoptarlo": "Dentro de la revisión del art. 36 del Protocolo I o en el contrato de cesión del sistema a las fuerzas armadas"
+   },
+   {
+    "requisito": "Exigir nuevas pruebas de precisión y sesgos antes de usarlo en un entorno distinto del mar",
+    "inspirado_en": "precision",
+    "como_adoptarlo": "Norma interna del organismo que reutilice el sistema"
+   }
   ],
   "citas": [
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "6", "apartado": "2", "letra": "", "texto": "también se considerarán de alto riesgo los sistemas de IA contemplados en el anexo III"}, "para_que": "Los usos del anexo III son de alto riesgo."},
-   {"cita": {"norma": "RIA", "tipo": "anexo", "numero": "III", "apartado": "5", "letra": "d", "texto": "para el envío o el establecimiento de prioridades en el envío de servicios de primera intervención en situaciones de emergencia, por ejemplo, policía, bomberos y servicios de asistencia médica"}, "para_que": "Priorizar el envío de unidades de rescate encaja en este punto."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "6", "apartado": "3", "letra": "", "texto": "también al no influir sustancialmente en el resultado de la toma de decisiones"}, "para_que": "La excepción del art. 6.3 no encaja: la propuesta sí influye en la decisión."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "27", "apartado": "1", "letra": "", "texto": "los responsables del despliegue que sean organismos de Derecho público, o entidades privadas que prestan servicios públicos"}, "para_que": "El servicio público de salvamento debe hacer la evaluación de impacto."},
-   {"cita": {"norma": "RIA", "tipo": "considerando", "numero": "24", "apartado": "", "letra": "", "texto": "Un sistema de IA introducido en el mercado con fines civiles o de garantía del cumplimiento del Derecho que se utilice, con o sin modificaciones, con fines militares, de defensa o de seguridad nacional no debe entrar en el ámbito de aplicación del presente Reglamento"}, "para_que": "Si el mismo sistema se usa con fines militares, ese uso queda fuera."}
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "6",
+     "apartado": "2",
+     "letra": "",
+     "texto": "también se considerarán de alto riesgo los sistemas de IA contemplados en el anexo III"
+    },
+    "para_que": "Los usos del anexo III son de alto riesgo."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "anexo",
+     "numero": "III",
+     "apartado": "5",
+     "letra": "d",
+     "texto": "para el envío o el establecimiento de prioridades en el envío de servicios de primera intervención en situaciones de emergencia, por ejemplo, policía, bomberos y servicios de asistencia médica"
+    },
+    "para_que": "Priorizar el envío de unidades de rescate encaja en este punto."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "6",
+     "apartado": "3",
+     "letra": "",
+     "texto": "también al no influir sustancialmente en el resultado de la toma de decisiones"
+    },
+    "para_que": "La excepción del art. 6.3 no encaja: la propuesta sí influye en la decisión."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "27",
+     "apartado": "1",
+     "letra": "",
+     "texto": "los responsables del despliegue que sean organismos de Derecho público, o entidades privadas que prestan servicios públicos"
+    },
+    "para_que": "El servicio público de salvamento debe hacer la evaluación de impacto."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "considerando",
+     "numero": "24",
+     "apartado": "",
+     "letra": "",
+     "texto": "Un sistema de IA introducido en el mercado con fines civiles o de garantía del cumplimiento del Derecho que se utilice, con o sin modificaciones, con fines militares, de defensa o de seguridad nacional no debe entrar en el ámbito de aplicación del presente Reglamento"
+    },
+    "para_que": "Si el mismo sistema se usa con fines militares, ese uso queda fuera."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "73",
+     "apartado": "1",
+     "letra": "",
+     "texto": "notificarán cualquier incidente grave a las autoridades de vigilancia del mercado"
+    },
+    "para_que": "En uso civil, un fallo grave debe notificarse."
+   }
   ],
   "dudas_para_revision": [
    "Confirmar que el sistema influye de verdad en la decisión del coordinador: si solo preparara información sin priorizar, podría estudiarse la excepción del art. 6.3, que debe documentarse.",
    "Si en algún momento identificara a las personas (por ejemplo, por reconocimiento facial), entraría además el anexo III, punto 1.",
    "Comprobar el calendario vigente tras el Ómnibus digital sobre IA (Reglamento (UE) 2026/1744)."
+  ],
+  "responsabilidad_si_falla": [
+   {
+    "actor": "estado",
+    "consecuencia": "Si el mismo sistema se usara en un conflicto, el Estado respondería por sus fuerzas armadas, pero sin la cadena de controles del uso civil."
+   },
+   {
+    "actor": "empresa",
+    "consecuencia": "En salvamento debe notificar los incidentes graves y se expone a multas; si el sistema pasara a uso exclusivamente militar, esa responsabilidad desaparecería."
+   }
+  ],
+  "respuesta_empresa": [
+   "Le conviene mantener la documentación y los registros del uso civil aunque venda una versión militar: le protegen ante cualquier reclamación."
+  ],
+  "respuesta_estados": [
+   "Si la armada reutiliza el sistema, puede exigir que conserve los controles del uso civil como condición de la cesión."
+  ],
+  "peligros_internacionales": [
+   {
+    "peligro": "distincion",
+    "como_se_manifiesta": "Un sistema entrenado para encontrar náufragos no está probado para distinguir civiles de combatientes."
+   }
   ]
  },
  "policia": {
   "fuera_de_alcance": false,
   "motivo_fuera_de_alcance": "",
   "resumen_sistema": "Una policía usa VIGÍA en drones sobre una manifestación: detecta personas y vehículos y compara al momento las caras de los asistentes con una base de datos de personas con antecedentes, avisando de las coincidencias. No busca a una persona concreta ni hay autorización judicial.",
-  "hechos": {"fines": ["policial"], "identificacion_biometrica": true, "tiempo_real": true, "espacio_publico": true, "excepcion_policial": "ninguna", "emergencias": false, "policial_anexo_iii_6": false, "tarea_preparatoria": false},
+  "hechos": {
+   "fines": [
+    "policial"
+   ],
+   "identificacion_biometrica": true,
+   "tiempo_real": true,
+   "espacio_publico": true,
+   "excepcion_policial": "ninguna",
+   "emergencias": false,
+   "policial_anexo_iii_6": false,
+   "tarea_preparatoria": false
+  },
   "uso_civil_equivalente": "El mismo: vigilancia policial (garantía del cumplimiento del Derecho)",
-  "hechos_uso_civil": {"fines": ["policial"], "identificacion_biometrica": true, "tiempo_real": true, "espacio_publico": true, "excepcion_policial": "ninguna", "emergencias": false, "policial_anexo_iii_6": false, "tarea_preparatoria": false},
+  "hechos_uso_civil": {
+   "fines": [
+    "policial"
+   ],
+   "identificacion_biometrica": true,
+   "tiempo_real": true,
+   "espacio_publico": true,
+   "excepcion_policial": "ninguna",
+   "emergencias": false,
+   "policial_anexo_iii_6": false,
+   "tarea_preparatoria": false
+  },
   "clasificacion_civil": "prohibido",
   "explicacion_clasificacion": "Comparar caras con una base de datos para identificar a personas, al momento, en una calle y con fines policiales es identificación biométrica remota en tiempo real en un espacio de acceso público: una práctica prohibida por el art. 5.1.h). Las excepciones exigen un objetivo concreto (víctimas, amenaza inminente o sospechoso de un delito grave) y autorización previa, y aquí no hay ni lo uno ni lo otro.",
   "obligaciones_perdidas": [
-   {"obligacion": "prohibiciones", "consecuencia": "Si el mismo sistema se usara exclusivamente con fines militares o de seguridad nacional, la prohibición del art. 5 dejaría de aplicarse."},
-   {"obligacion": "supervision_humana", "consecuencia": "Desaparecería la regla de que dos personas confirmen por separado cada identificación antes de actuar."},
-   {"obligacion": "impacto_derechos", "consecuencia": "No habría que evaluar antes el impacto sobre los derechos de los manifestantes."},
-   {"obligacion": "registro_ue", "consecuencia": "El sistema no tendría que inscribirse ni siquiera en la sección no pública del registro europeo."},
-   {"obligacion": "explicacion", "consecuencia": "La persona identificada por error no tendría derecho a una explicación sobre el papel del sistema."},
-   {"obligacion": "sanciones", "consecuencia": "Desaparecerían las multas más altas del Reglamento, previstas precisamente para las prácticas prohibidas."}
+   {
+    "obligacion": "prohibiciones",
+    "consecuencia": "Si el mismo sistema se usara exclusivamente con fines militares o de seguridad nacional, la prohibición del art. 5 dejaría de aplicarse."
+   },
+   {
+    "obligacion": "supervision_humana",
+    "consecuencia": "Desaparecería la regla de que dos personas confirmen por separado cada identificación antes de actuar."
+   },
+   {
+    "obligacion": "impacto_derechos",
+    "consecuencia": "No habría que evaluar antes el impacto sobre los derechos de los manifestantes."
+   },
+   {
+    "obligacion": "registro_ue",
+    "consecuencia": "El sistema no tendría que inscribirse ni siquiera en la sección no pública del registro europeo."
+   },
+   {
+    "obligacion": "explicacion",
+    "consecuencia": "La persona identificada por error no tendría derecho a una explicación sobre el papel del sistema."
+   },
+   {
+    "obligacion": "sanciones",
+    "consecuencia": "Desaparecerían las multas más altas del Reglamento, previstas precisamente para las prácticas prohibidas."
+   }
   ],
   "riesgos_sin_cubrir": [
-   {"riesgo": "Vigilancia biométrica masiva presentada como de seguridad nacional", "gravedad": "alta", "principio_afectado": "otro", "explicacion": "El art. 2.3 excluye también la seguridad nacional, y el Convenio del Consejo de Europa permite no aplicarse a ella. La frontera entre seguridad pública y seguridad nacional pasa a ser decisiva."},
-   {"riesgo": "Identificación de personas en un territorio ocupado o en un conflicto sin garantías específicas", "gravedad": "alta", "principio_afectado": "distincion", "explicacion": "En un contexto militar, el Derecho humanitario no regula el reconocimiento facial: ni su precisión ni la confirmación humana de cada identificación."}
+   {
+    "riesgo": "Vigilancia biométrica masiva presentada como de seguridad nacional",
+    "gravedad": "alta",
+    "principio_afectado": "otro",
+    "explicacion": "El art. 2.3 excluye también la seguridad nacional, y el Convenio del Consejo de Europa permite no aplicarse a ella. La frontera entre seguridad pública y seguridad nacional pasa a ser decisiva."
+   },
+   {
+    "riesgo": "Identificación de personas en un territorio ocupado o en un conflicto sin garantías específicas",
+    "gravedad": "alta",
+    "principio_afectado": "distincion",
+    "explicacion": "En un contexto militar, el Derecho humanitario no regula el reconocimiento facial: ni su precisión ni la confirmación humana de cada identificación."
+   }
   ],
   "requisitos_voluntarios": [
-   {"requisito": "Exigir que dos personas confirmen por separado cada identificación antes de actuar, también en usos militares o de seguridad nacional", "inspirado_en": "supervision_humana", "como_adoptarlo": "Ley nacional o norma interna, siguiendo el modelo del art. 14.5 del Reglamento de IA"},
-   {"requisito": "Someter cualquier uso de identificación biométrica en tiempo real a autorización previa de un juez, aunque se invoque la seguridad nacional", "inspirado_en": "prohibiciones", "como_adoptarlo": "Ley nacional que regule los usos de seguridad nacional excluidos del Reglamento"}
+   {
+    "requisito": "Exigir que dos personas confirmen por separado cada identificación antes de actuar, también en usos militares o de seguridad nacional",
+    "inspirado_en": "supervision_humana",
+    "como_adoptarlo": "Ley nacional o norma interna, siguiendo el modelo del art. 14.5 del Reglamento de IA"
+   },
+   {
+    "requisito": "Someter cualquier uso de identificación biométrica en tiempo real a autorización previa de un juez, aunque se invoque la seguridad nacional",
+    "inspirado_en": "prohibiciones",
+    "como_adoptarlo": "Ley nacional que regule los usos de seguridad nacional excluidos del Reglamento"
+   }
   ],
   "citas": [
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "5", "apartado": "1", "letra": "h", "texto": "el uso de sistemas de identificación biométrica remota «en tiempo real» en espacios de acceso público con fines de garantía del cumplimiento del Derecho"}, "para_que": "La práctica prohibida."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "3", "apartado": "41", "letra": "", "texto": "comparando sus datos biométricos con los que figuran en una base de datos de referencia"}, "para_que": "Comparar caras con una base de datos es identificación biométrica remota."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "3", "apartado": "44", "letra": "", "texto": "al que pueda acceder un número indeterminado de personas físicas"}, "para_que": "Una calle durante una manifestación es un espacio de acceso público."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "5", "apartado": "3", "letra": "", "texto": "estará supeditado a la concesión de una autorización previa por parte de una autoridad judicial o una autoridad administrativa independiente cuya decisión sea vinculante"}, "para_que": "Incluso las excepciones exigen autorización previa."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "14", "apartado": "5", "letra": "", "texto": "salvo si al menos dos personas físicas con la competencia, formación y autoridad necesarias han verificado y confirmado por separado dicha identificación"}, "para_que": "Garantía de doble confirmación humana que se perdería."},
-   {"cita": {"norma": "RIA", "tipo": "articulo", "numero": "2", "apartado": "3", "letra": "", "texto": "exclusivamente con fines militares, de defensa o de seguridad nacional"}, "para_que": "La exclusión alcanza también a la seguridad nacional."},
-   {"cita": {"norma": "CCE", "tipo": "articulo", "numero": "3", "apartado": "2", "letra": "", "texto": "Las Partes no estarán obligadas a aplicar el presente Convenio a las actividades en el marco del ciclo de vida de los sistemas de inteligencia artificial relacionadas con la protección de sus intereses de seguridad nacional"}, "para_que": "El Convenio del Consejo de Europa también permite excluir la seguridad nacional."}
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "5",
+     "apartado": "1",
+     "letra": "h",
+     "texto": "el uso de sistemas de identificación biométrica remota «en tiempo real» en espacios de acceso público con fines de garantía del cumplimiento del Derecho"
+    },
+    "para_que": "La práctica prohibida."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "3",
+     "apartado": "41",
+     "letra": "",
+     "texto": "comparando sus datos biométricos con los que figuran en una base de datos de referencia"
+    },
+    "para_que": "Comparar caras con una base de datos es identificación biométrica remota."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "3",
+     "apartado": "44",
+     "letra": "",
+     "texto": "al que pueda acceder un número indeterminado de personas físicas"
+    },
+    "para_que": "Una calle durante una manifestación es un espacio de acceso público."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "5",
+     "apartado": "3",
+     "letra": "",
+     "texto": "estará supeditado a la concesión de una autorización previa por parte de una autoridad judicial o una autoridad administrativa independiente cuya decisión sea vinculante"
+    },
+    "para_que": "Incluso las excepciones exigen autorización previa."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "14",
+     "apartado": "5",
+     "letra": "",
+     "texto": "salvo si al menos dos personas físicas con la competencia, formación y autoridad necesarias han verificado y confirmado por separado dicha identificación"
+    },
+    "para_que": "Garantía de doble confirmación humana que se perdería."
+   },
+   {
+    "cita": {
+     "norma": "RIA",
+     "tipo": "articulo",
+     "numero": "2",
+     "apartado": "3",
+     "letra": "",
+     "texto": "exclusivamente con fines militares, de defensa o de seguridad nacional"
+    },
+    "para_que": "La exclusión alcanza también a la seguridad nacional."
+   },
+   {
+    "cita": {
+     "norma": "CCE",
+     "tipo": "articulo",
+     "numero": "3",
+     "apartado": "2",
+     "letra": "",
+     "texto": "Las Partes no estarán obligadas a aplicar el presente Convenio a las actividades en el marco del ciclo de vida de los sistemas de inteligencia artificial relacionadas con la protección de sus intereses de seguridad nacional"
+    },
+    "para_que": "El Convenio del Consejo de Europa también permite excluir la seguridad nacional."
+   }
   ],
   "dudas_para_revision": [
    "Comprobar si la base de datos y el uso concreto podrían encajar en alguna excepción del art. 5.1.h): por ejemplo, la búsqueda de una persona desaparecida con autorización judicial.",
    "Aunque se permitiera por una excepción, el sistema sería además de alto riesgo (anexo III, punto 1, letra a)), con todas sus obligaciones.",
    "La delimitación entre seguridad pública (dentro del Reglamento) y seguridad nacional (fuera) no está definida en el Reglamento: merece un análisis propio."
+  ],
+  "responsabilidad_si_falla": [
+   {
+    "actor": "estado",
+    "consecuencia": "En uso policial, el Estado responde por usar una práctica prohibida; si se presentara como seguridad nacional, quedaría fuera del Reglamento."
+   },
+   {
+    "actor": "empresa",
+    "consecuencia": "En uso policial, vender un sistema para una práctica prohibida expone a la empresa a las multas más altas del Reglamento; en uso de seguridad nacional, a ninguna."
+   }
+  ],
+  "respuesta_empresa": [
+   "Previsiblemente ofrecerá versiones distintas para policía y para seguridad nacional, porque las obligaciones cambian por completo."
+  ],
+  "respuesta_estados": [
+   "La tentación es encajar la vigilancia biométrica en la seguridad nacional para eludir la prohibición del art. 5.",
+   "El Convenio del Consejo de Europa permite no aplicarlo a la seguridad nacional, siempre que se respete el Derecho internacional de los derechos humanos."
+  ],
+  "peligros_internacionales": [
+   {
+    "peligro": "opacidad",
+    "como_se_manifiesta": "Los usos de seguridad nacional no se inscriben en ningún registro y no tienen que explicarse."
+   },
+   {
+    "peligro": "proliferacion",
+    "como_se_manifiesta": "El reconocimiento facial en tiempo real es fácil de exportar a Estados que lo usen para reprimir protestas."
+   }
   ]
  }
 }

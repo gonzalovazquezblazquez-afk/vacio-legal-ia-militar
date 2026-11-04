@@ -21,6 +21,7 @@ import anthropic
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+from empresas import ACTORES, ACTORES_POR_ID, PELIGROS, PELIGROS_POR_ID
 from normas import NORMAS, Cita, verificar
 from obligaciones import OBLIGACIONES, OBLIGACIONES_POR_ID
 from regimen import CATEGORIAS, Hechos, Resultado, navegar
@@ -58,6 +59,17 @@ class RequisitoVoluntario(BaseModel):
                                             "del Protocolo I, en el contrato de compra o en una norma interna")
 
 
+class ActorAfectado(BaseModel):
+    actor: Literal[tuple(ACTORES_POR_ID)]  # type: ignore[valid-type]
+    consecuencia: str = Field(description="Qué le pasaría a este actor si el sistema contribuyera a causar daños a "
+                                          "civiles en uso militar, 1-2 frases")
+
+
+class PeligroDetectado(BaseModel):
+    peligro: Literal[tuple(PELIGROS_POR_ID)]  # type: ignore[valid-type]
+    como_se_manifiesta: str = Field(description="Cómo se concreta este peligro con ESTE sistema, 1-2 frases")
+
+
 class CitaComentada(BaseModel):
     cita: Cita
     para_que: str = Field(description="Qué apoya esta cita en el informe, 1 frase")
@@ -80,6 +92,12 @@ class InformeVacio(BaseModel):
         description="Obligaciones del uso civil equivalente que desaparecen en uso exclusivamente militar")
     riesgos_sin_cubrir: list[RiesgoSinCubrir]
     requisitos_voluntarios: list[RequisitoVoluntario]
+    responsabilidad_si_falla: list[ActorAfectado] = Field(
+        description="Quién respondería si el sistema contribuyera a causar daños a civiles en uso militar")
+    respuesta_empresa: list[str] = Field(description="Cómo respondería previsiblemente la empresa proveedora, 2-4 puntos")
+    respuesta_estados: list[str] = Field(description="Cómo responderían los Estados que la usan, 2-4 puntos")
+    peligros_internacionales: list[PeligroDetectado] = Field(
+        description="Peligros para la comunidad internacional que se concretan con este sistema")
     citas: list[CitaComentada] = Field(description="Citas literales que apoyan el informe")
     dudas_para_revision: list[str] = Field(
         description="Puntos dudosos que la persona que revise el informe debe comprobar")
@@ -92,8 +110,11 @@ UNIDADES_PARA_IA = {
             "art-14", "art-15", "art-17", "art-26", "art-27", "art-43", "art-49", "art-72", "art-73", "art-74",
             "art-85", "art-86", "art-99", "art-113", "anexo-III"],
     "PA1": ["preambulo", "art-35", "art-36", "art-48", "art-49", "art-50", "art-51", "art-52", "art-57", "art-58",
-            "art-82", "art-85", "art-86", "art-87"],
+            "art-82", "art-85", "art-86", "art-87", "art-1", "art-91"],
     "CCE": ["art-3", "art-8", "art-9", "art-16"],
+    "ER": ["art-8", "art-25", "art-28", "art-30"],
+    "CP": ["art-28", "art-29", "art-31 bis", "art-608", "art-611", "art-614", "art-615 bis"],
+    "PC": ["art-2"],
 }
 
 
@@ -106,6 +127,14 @@ def _texto_legal() -> str:
             datos = norma["unidades"][unidad]
             bloques.append(f"=== [{clave} | {unidad}] {datos['titulo']}\n" + "\n".join(datos["lineas"]))
     return "\n\n".join(bloques)
+
+
+def _lista_actores() -> str:
+    return "; ".join(f"{a.id} ({a.nombre})" for a in ACTORES)
+
+
+def _lista_peligros() -> str:
+    return "; ".join(f"{p.id} ({p.nombre})" for p in PELIGROS)
 
 
 def _lista_obligaciones() -> str:
@@ -134,12 +163,15 @@ precauciones o responsabilidad.
 obligaciones perdidas (por ejemplo, como condición de la revisión jurídica del art. 36 del Protocolo I, en el \
 contrato de adquisición o en una norma interna). Deben ser requisitos de control jurídico (trazabilidad, \
 supervisión humana, pruebas de sesgos...), nunca mejoras de eficacia militar.
-6. Anota las dudas que debe comprobar la persona que revise el informe.
+6. Analiza quién respondería si el sistema contribuyera a causar daños a civiles en uso militar. Elige de esta lista cerrada de actores: {_lista_actores()}. Ten en cuenta que los crímenes de guerra exigen intención y conocimiento (Estatuto de Roma, art. 30), que la Corte Penal Internacional solo juzga a personas físicas (art. 25.1) y que el Código Penal español solo hace responder a las personas jurídicas en los supuestos que prevé (art. 31 bis), que no incluyen los delitos contra personas protegidas en conflicto armado.
+7. Explica cómo responderían previsiblemente la empresa proveedora y los Estados que la usan (revisión del art. 36, garantías exigidas a proveedores, control de exportaciones, invocación de la seguridad nacional...).
+8. Señala qué peligros para la comunidad internacional se concretan con este sistema, eligiendo de esta lista cerrada: {_lista_peligros()}.
+9. Anota las dudas que debe comprobar la persona que revise el informe.
 
 Reglas para las citas:
 - "texto" debe ser un fragmento copiado LITERALMENTE del texto oficial de abajo: un programa comprobará que \
 existe palabra por palabra en el artículo y apartado que indiques. No parafrasees ni uses puntos suspensivos.
-- Indica la norma (RIA, PA1 o CCE), el tipo (articulo, considerando, anexo o preambulo), el número, el \
+- Indica la norma (RIA, PA1, CCE, ER = Estatuto de Roma, CP = Código Penal o PC = Posición Común 2008/944/PESC), el tipo (articulo, considerando, anexo o preambulo), el número, el \
 apartado (el número que encabeza el párrafo, p. ej. "5"; cadena vacía si no tiene) y la letra si la hay.
 - Las declaraciones de España al ratificar el Protocolo I están en el preámbulo del PA1.
 - El Reglamento de IA fue modificado por el Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA): no cambia \

@@ -8,6 +8,7 @@ ejemplo den el resultado esperado. Termina con error si algo falla, para ejecuta
 
 import sys
 
+import empresas
 import obligaciones
 import regimen
 from casos import CASOS_POR_ID
@@ -34,6 +35,7 @@ def revisar(nombre: str, citas: list[Cita]) -> int:
 if __name__ == "__main__":
     fallos = revisar("Navegador del régimen jurídico", regimen.TODAS_LAS_CITAS)
     fallos += revisar("Comparador «lo que desaparece»", obligaciones.TODAS_LAS_CITAS)
+    fallos += revisar("Empresas, Estados y riesgos", empresas.TODAS_LAS_CITAS)
     for clave, informe in cargar_ejemplos().items():
         fallos += revisar(f"Informe de ejemplo «{clave}»", [c.cita for c in informe.citas])
         comprobacion = comprobar(informe)

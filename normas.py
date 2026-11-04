@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 CARPETA_LEGISLACION = Path(__file__).parent / "legislacion"
 NORMAS = json.loads((CARPETA_LEGISLACION / "normas.json").read_text(encoding="utf-8"))
 
-ClaveNorma = Literal["RIA", "PA1", "CCE", "OMN"]
+ClaveNorma = Literal["RIA", "PA1", "CCE", "OMN", "ER", "CP", "PC"]
 PREFIJOS = {"articulo": "art", "considerando": "cons", "anexo": "anexo"}
 # La parte inicial de cada norma. En el Protocolo I del BOE incluye las declaraciones de España al ratificarlo
 NOMBRE_PREAMBULO = {"PA1": "declaraciones de España en el instrumento de ratificación", "RIA": "parte expositiva"}
@@ -25,7 +25,8 @@ NOMBRE_PREAMBULO = {"PA1": "declaraciones de España en el instrumento de ratifi
 
 class Cita(BaseModel):
     norma: ClaveNorma = Field(description="RIA = Reglamento de IA; PA1 = Protocolo Adicional I; "
-                                          "CCE = Convenio Marco del Consejo de Europa; OMN = Ómnibus digital sobre IA")
+                                          "CCE = Convenio Marco del Consejo de Europa; OMN = Ómnibus digital sobre IA; "
+                                          "ER = Estatuto de Roma; CP = Código Penal; PC = Posición Común 2008/944/PESC")
     tipo: Literal["articulo", "considerando", "anexo", "preambulo"]
     numero: str = Field(description="Número del artículo o considerando ('14', '24'), del anexo en romanos ('III'), "
                                     "o cadena vacía para el preámbulo")
@@ -104,7 +105,8 @@ def _normalizar(texto: str) -> str:
     return " ".join(texto.split()).casefold()
 
 
-_INICIO_APARTADO = re.compile(r"^(\d+)[.)]\s")
+# «1.», «1)» o, en el Código Penal, «1.º»
+_INICIO_APARTADO = re.compile(r"^(\d+)(?:\.º|[.)])\s")
 
 
 @cache
