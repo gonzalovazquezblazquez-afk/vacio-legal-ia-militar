@@ -1,0 +1,25 @@
+Leí «The Technological Republic», de Alex Karp (CEO de Palantir), y me quedé con una pregunta: ¿qué ley se aplica a la IA militar?
+
+Karp y Nicholas Zamiska defienden que las empresas tecnológicas vuelvan a trabajar para la defensa de Occidente. Yo estudio Derecho, así que fui a buscar las reglas al BOE.
+
+Primero, el Reglamento europeo de IA. Su art. 2.3 deja fuera los sistemas de uso exclusivamente militar y remite al Derecho internacional.
+
+Después, el Derecho internacional. El Protocolo I de Ginebra es de 1977 y no habla de IA. Y el primer tratado sobre IA, el del Consejo de Europa, también excluye la defensa (art. 3.4).
+
+Para verlo en un caso concreto, me inventé un sistema: VIGÍA, una IA que detecta personas y vehículos en el vídeo de un dron. Y lo puse en tres manos.
+
+🛟 Salvamento marítimo: alto riesgo, con 19 obligaciones.
+🚓 Una policía que reconoce caras en una manifestación: prohibido (art. 5.1.h).
+🪖 Un ejército: ninguna obligación del Reglamento. De esas 19, 12 no tienen equivalente militar.
+
+Luego me pregunté quién responde si se equivoca. Si VIGÍA confunde un autobús civil con un vehículo militar, la empresa que lo fabricó no responde penalmente. La Corte Penal Internacional solo juzga a personas, y nuestro Código Penal no castiga a las empresas por estos delitos.
+
+Todo está en una app: la IA propone, el código comprueba las 137 citas contra el BOE y una persona firma el informe.
+
+Mi conclusión: el libro tiene razón en que tecnología y defensa deben ir juntas, pero hoy van sin reglas. Si la IA de las democracias quiere ser distinta de la de sus rivales, la diferencia tiene que estar en el Derecho: trazabilidad, control humano y alguien que responda cuando falla.
+
+(Solo uso sistemas ficticios, y no es un dictamen.)
+
+¿Qué debería exigirse a una empresa que vende IA a un ejército?
+
+#InteligenciaArtificial #DerechoInternacional #LegalTech

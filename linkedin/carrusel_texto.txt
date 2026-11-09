@@ -1,0 +1,35 @@
+1. Mismo software. Tres leyes.
+El vacío legal de la IA militar: el caso Palantir, la ONU y la Unión Europea.
+
+2. La ley se detiene en lo militar
+El Reglamento europeo de IA no se aplica al uso exclusivamente militar (art. 2.3). Remite al Derecho internacional, que no tiene reglas sobre IA.
+
+3. Todo empezó con un libro
+En The Technological Republic (2025), Alex Karp, CEO de Palantir, pide que las tecnológicas vuelvan a trabajar para la defensa de Occidente. ¿Con qué reglas?
+
+4. Qué es Palantir
+Empresa estadounidense fundada en 2003. Gotham para inteligencia y policía, Foundry para empresas, AIP para inteligencia artificial. Clientes civiles, policiales y militares.
+
+5. Una empresa, tres leyes
+Policía de Hesse (Gotham): alto riesgo. Airbus (Foundry): riesgo mínimo. OTAN (Maven Smart System): fuera del Reglamento europeo de IA.
+
+6. 12 de 19
+Doce de las 19 obligaciones de un sistema de alto riesgo no existen en uso militar: registros, control de sesgos o avisar si falla.
+
+7. La ONU recomienda. La UE, solo civil.
+La ONU afirma que el Derecho internacional se aplica a la IA militar, pero no puede obligar. La UE obliga, pero solo en lo civil.
+
+8. El resto del mundo pide más
+África (CEDEAO, 2024) y América Latina (Belén, 2023) piden un tratado vinculante. La ASEAN (2025), salvaguardias voluntarias. Ginebra decide del 16 al 20 de noviembre.
+
+9. Si la máquina falla, ¿quién responde?
+El Estado, sí. El analista, solo si hubo intención. La empresa, no: la Corte Penal Internacional solo juzga a personas. (Escenario ficticio.)
+
+10. Mi defensa como jurista de Palantir
+Aceptar el Derecho aplicable, distinguir el apoyo a la decisión de las armas autónomas y ofrecer ya registros, control humano y pruebas de sesgos.
+
+11. En resumen
+La UE regula la IA civil, no la militar. La ONU trata la militar, pero solo recomienda. Las empresas apenas tienen obligaciones. La mejor defensa: trazabilidad y control humano.
+
+12. Te leo
+¿Qué le exigirías a una empresa que vende IA a un ejército?

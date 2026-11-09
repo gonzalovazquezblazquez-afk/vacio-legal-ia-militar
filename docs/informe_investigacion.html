@@ -1,0 +1,559 @@
+<title>El vacío legal de la IA militar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: una columna de lectura tipo memorándum jurídico, con tablas que desbordan en su propio contenedor */
+  :root {
+    --papel: #f6f7f9;
+    --hoja: #ffffff;
+    --tinta: #1c2430;
+    --tinta-suave: #556170;
+    --linea: #d9dee5;
+    --acento: #7a2e2e;
+    --acento-fondo: #f5ecec;
+    --cita-fondo: #eef1f5;
+    --ok: #26734d;
+    --ok-fondo: #e6f2ec;
+    --mal: #a33a2c;
+    --mal-fondo: #f8e9e6;
+    --medio: #8a6200;
+    --medio-fondo: #f7f0dc;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --papel: #12161c; --hoja: #181d24; --tinta: #e4e8ee; --tinta-suave: #9aa5b3; --linea: #2c343f;
+      --acento: #e09a8f; --acento-fondo: #2a1d1d; --cita-fondo: #1f2630;
+      --ok: #6fcf9b; --ok-fondo: #16281f; --mal: #f0907f; --mal-fondo: #2e1b18; --medio: #e3bd5c; --medio-fondo: #2b2514;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --papel: #12161c; --hoja: #181d24; --tinta: #e4e8ee; --tinta-suave: #9aa5b3; --linea: #2c343f;
+    --acento: #e09a8f; --acento-fondo: #2a1d1d; --cita-fondo: #1f2630;
+    --ok: #6fcf9b; --ok-fondo: #16281f; --mal: #f0907f; --mal-fondo: #2e1b18; --medio: #e3bd5c; --medio-fondo: #2b2514;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--papel); color: var(--tinta); font-family: var(--serif); font-size: 1.07rem; line-height: 1.62;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2.5rem 4rem;
+  }
+  .hoja { max-width: 46rem; margin: 0 auto; display: grid; gap: 2.6rem; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 1.55rem; font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+  p { margin: 0; }
+  section { display: grid; gap: 1rem; }
+  .etiqueta { font-family: var(--sans); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--acento); }
+  .ficha { font-family: var(--sans); font-size: 0.88rem; color: var(--tinta-suave); display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+  header { display: grid; gap: 1rem; padding-bottom: 1.6rem; border-bottom: 2px solid var(--tinta); }
+  .entrada { font-size: 1.2rem; color: var(--tinta-suave); }
+  .resumen { background: var(--hoja); border: 1px solid var(--linea); border-left: 4px solid var(--acento); padding: 1.3rem 1.4rem; display: grid; gap: 0.8rem; }
+  .resumen ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.45rem; }
+  .hallazgo-num { font-family: var(--mono); font-size: 0.85rem; color: var(--acento); }
+  blockquote { margin: 0; background: var(--cita-fondo); padding: 0.9rem 1.1rem; display: grid; gap: 0.4rem; font-style: italic; }
+  blockquote footer { font-style: normal; font-family: var(--sans); font-size: 0.8rem; color: var(--tinta-suave); display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+  .ref { font-family: var(--mono); font-size: 0.86em; }
+  .verif { color: var(--ok); font-weight: 600; }
+  .tabla { overflow-x: auto; border: 1px solid var(--linea); background: var(--hoja); }
+  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.9rem; line-height: 1.45; }
+  th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--linea); }
+  th { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--tinta-suave); background: var(--cita-fondo); }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 3px; white-space: nowrap; }
+  .p-ok { background: var(--ok-fondo); color: var(--ok); }
+  .p-mal { background: var(--mal-fondo); color: var(--mal); }
+  .p-medio { background: var(--medio-fondo); color: var(--medio); }
+  .p-neutro { background: var(--cita-fondo); color: var(--tinta-suave); }
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.8rem; }
+  .cifra { background: var(--hoja); border: 1px solid var(--linea); padding: 0.9rem 1rem; display: grid; gap: 0.2rem; }
+  .cifra b { font-family: var(--serif); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cifra span { font-family: var(--sans); font-size: 0.82rem; color: var(--tinta-suave); }
+  .clave { background: var(--acento-fondo); padding: 1rem 1.2rem; }
+  ul.lista { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+  .conclusion { border-top: 2px solid var(--tinta); padding-top: 1.6rem; }
+  .conclusion p:first-of-type { font-size: 1.2rem; }
+  a { color: var(--acento); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .fuentes li { font-family: var(--sans); font-size: 0.88rem; }
+  .pie { font-family: var(--sans); font-size: 0.8rem; color: var(--tinta-suave); border-top: 1px solid var(--linea); padding-top: 1rem; }
+  .defensas { display: grid; gap: 1.6rem; }
+  .bloque { display: grid; gap: 0.8rem; }
+  .bloque h3 { color: var(--acento); }
+  td .debil { color: var(--tinta-suave); }
+  .parte { display: grid; gap: 0.6rem; padding: 1.4rem 0 0.4rem; border-top: 3px double var(--tinta); }
+  .parte .titulo-parte { font-size: clamp(1.7rem, 4vw, 2.2rem); }
+  .parte p { color: var(--tinta-suave); }
+  .alegato { background: var(--hoja); border: 1px solid var(--linea); padding: 1.3rem 1.4rem; display: grid; gap: 1rem; }
+  .alegato ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.7rem; }
+</style>
+
+<main class="hoja">
+  <header>
+    <span class="etiqueta">Informe de investigación</span>
+    <h1>El vacío legal de la IA militar</h1>
+    <p class="entrada">Qué falta en la regulación de la IA militar, qué están haciendo la ONU y la Unión Europea, y cómo afecta a las empresas que la desarrollan. Con el caso de Palantir y la defensa que yo haría de su actividad como jurista de la empresa.</p>
+    <div class="ficha">
+      <span>Gonzalo Vázquez Blázquez · Grado en Derecho, Universidad de Sevilla</span>
+      <span>9 de noviembre de 2026</span>
+      <span>Textos consultados entre el 3 y el 9 de noviembre de 2026</span>
+    </div>
+  </header>
+
+  <section class="resumen" aria-labelledby="t-resumen">
+    <span class="etiqueta" id="t-resumen">Resumen</span>
+    <ol>
+      <li><strong>La carencia.</strong> El Reglamento europeo de IA excluye los sistemas de uso exclusivamente militar (art. 2.3) y remite al Derecho internacional, que no tiene obligaciones específicas sobre IA. De 19 obligaciones de un sistema de alto riesgo, <strong>12 no tienen equivalente en uso militar</strong>.</li>
+      <li><strong>La ONU</strong> afirma que el Derecho internacional se aplica a la IA militar, pero <strong>solo recomienda</strong>. La negociación sobre armas autónomas se decide en Ginebra del 16 al 20 de noviembre de 2026 y deja fuera los sistemas de apoyo a la decisión.</li>
+      <li><strong>La Unión Europea</strong> obliga, pero <strong>solo en lo civil</strong>: los Tratados reservan la seguridad nacional a los Estados. En lo militar solo controla las exportaciones.</li>
+      <li><strong>Las empresas.</strong> Palantir trabaja para una policía alemana (alto riesgo), para la OTAN (fuera del Reglamento) y para Airbus (riesgo mínimo). Si un sistema militar falla, la empresa no responde penalmente.</li>
+      <li><strong>Mi defensa como jurista de Palantir</strong> ante la ONU y la UE: reconocer el Derecho aplicable, distinguir el apoyo a la decisión de las armas autónomas y <strong>ofrecer trazabilidad y control humano antes de que sean obligatorios</strong>.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t-pregunta">
+    <span class="etiqueta">Introducción</span>
+    <h2 id="t-pregunta">Un libro, una empresa y una pregunta</h2>
+    <h3>El libro</h3>
+    <p>En <em>The Technological Republic</em> (Crown, febrero de 2025), Alex Karp, consejero delegado de Palantir, y Nicholas Zamiska critican que Silicon Valley se haya alejado de los proyectos del Estado y defienden que las empresas tecnológicas vuelvan a colaborar con la defensa de Occidente. Su editorial lo presenta como una dura crítica a Silicon Valley.</p>
+    <h3>La empresa</h3>
+    <p>Palantir Technologies es una empresa estadounidense cotizada, fundada en 2003 por Peter Thiel, Stephen Cohen, Joe Lonsdale, Alex Karp y Nathan Gettings, que desarrolla software de integración y análisis de datos. Trabaja con cuatro plataformas:</p>
+    <ul class="lista">
+      <li><strong>Gotham</strong>, una herramienta de inteligencia que usan ejércitos y analistas antiterroristas, y también varias policías para analizar delitos.</li>
+      <li><strong>Foundry</strong>, su plataforma para empresas, con clientes como Airbus.</li>
+      <li><strong>AIP</strong>, su plataforma de inteligencia artificial.</li>
+      <li><strong>Apollo</strong>, que permite instalar y actualizar las anteriores en cualquier entorno.</li>
+    </ul>
+    <p>Sus clientes van desde agencias federales y gobiernos locales hasta organizaciones internacionales y empresas privadas. Es decir, Palantir trabaja a la vez en el ámbito civil, en el policial y en el militar.</p>
+    <h3>La pregunta</h3>
+    <p>Si las democracias van a desarrollar IA para su defensa, como propone el libro, <strong>¿qué ley se le aplica?</strong> El informe responde en tres partes: <strong>qué le falta a la regulación</strong>, <strong>qué están haciendo las organizaciones internacionales</strong> y <strong>cómo afecta todo ello a las empresas</strong>, con el caso de Palantir y la defensa que yo haría de su actividad si fuera jurista de la empresa.</p>
+  </section>
+  <section aria-labelledby="t-metodo">
+    <span class="etiqueta">2 · Método</span>
+    <h2 id="t-metodo">Ninguna cita de memoria</h2>
+    <ul class="lista">
+      <li><strong>Fuentes oficiales.</strong> Trece textos: los españoles y europeos, descargados del BOE (incluidas sus copias del Diario Oficial de la UE), y los de Naciones Unidas, de su repositorio oficial de documentos en español. Se dividieron por artículos y apartados.</li>
+      <li><strong>Verificación literal.</strong> Cada cita se da por buena solo si aparece palabra por palabra en el artículo y el apartado indicados. El proyecto contiene <strong>137 citas y las 137 pasan la verificación</strong>.</li>
+      <li><strong>Reparto de tareas.</strong> Las reglas claras (qué norma se aplica) las aplica el código, sin IA. La IA (Claude) propone el análisis de cada sistema, el código comprueba sus citas y su clasificación, y una persona valida el informe.</li>
+      <li><strong>Hechos sobre Palantir.</strong> Solo los publicados en fuentes oficiales o en medios especializados, enlazados al final. No he analizado los sistemas por dentro: las clasificaciones son hipótesis jurídicas a partir de la información pública, y no se atribuye a la empresa ninguna infracción.</li>
+      <li><strong>Límites.</strong> Solo sistemas ficticios y descritos de forma general. La herramienta no ayuda a diseñar armas ni a elegir objetivos, y no es un dictamen.</li>
+    </ul>
+  </section>
+  <section class="parte" aria-labelledby="t-parte1">
+    <span class="etiqueta">Parte I</span>
+    <h2 class="titulo-parte" id="t-parte1">La carencia de la regulación</h2>
+    <p>Qué normas se aplican a la IA militar, qué obligaciones desaparecen respecto al uso civil y qué consecuencias tiene ese vacío.</p>
+  </section>
+
+  <section aria-labelledby="t-i1">
+    <span class="etiqueta"><span class="hallazgo-num">I.1</span></span>
+    <h2 id="t-i1">El Reglamento de IA deja fuera lo militar</h2>
+    <blockquote>
+      <p>«El presente Reglamento no se aplicará a los sistemas de IA que, y en la medida en que, se introduzcan en el mercado, se pongan en servicio o se utilicen, con o sin modificaciones, exclusivamente con fines militares, de defensa o de seguridad nacional, independientemente del tipo de entidad que lleve a cabo estas actividades.»</p>
+      <footer><span class="ref">Reglamento (UE) 2024/1689, art. 2.3</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>El considerando 24 justifica la exclusión remitiendo a otro ordenamiento:</p>
+    <blockquote>
+      <p>«[…] están sujetas al Derecho internacional público que, por lo tanto, es el marco jurídico más adecuado para la regulación de los sistemas de IA en el contexto del uso de la fuerza letal y de otros sistemas de IA en el contexto de las actividades militares y de defensa»</p>
+      <footer><span class="ref">Reglamento (UE) 2024/1689, considerando 24</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p class="clave"><strong>El matiz decisivo es la palabra «exclusivamente».</strong> Un sistema que se comercializa a la vez para usos militares y civiles (uso dual) sí entra en el Reglamento, aunque el uso que haga el ejército siga fuera. Y un sistema civil que después se usa con fines militares queda fuera en ese uso: la exclusión depende del uso, no del origen.</p>
+  </section>
+  <section aria-labelledby="t-i2">
+    <span class="etiqueta"><span class="hallazgo-num">I.2</span></span>
+    <h2 id="t-i2">El Derecho internacional al que se remite no habla de IA</h2>
+    <p>El Protocolo Adicional I a los Convenios de Ginebra (1977, ratificado por España en 1989) contiene principios generales: distinción entre civiles y combatientes (art. 48), prohibición de ataques indiscriminados (art. 51.4), proporcionalidad (art. 51.5.b) y precauciones en el ataque (art. 57). Su única herramienta preventiva es la revisión jurídica de armas nuevas:</p>
+    <blockquote>
+      <p>«Cuando una Alta Parte contratante estudie, desarrolle, adquiera o adopte una nueva arma, o nuevos medios o métodos de guerra, tendrá la obligación de determinar si su empleo, en ciertas condiciones o en todas las circunstancias, estaría prohibido […]»</p>
+      <footer><span class="ref">Protocolo Adicional I, art. 36</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>Es una revisión puntual, nacional y sin publicidad, y es dudoso que alcance a un sistema que solo detecta y no dispara. Al ratificar el Protocolo, España declaró además que las decisiones de los mandos solo pueden tomarse «sobre la base de informaciones pertinentes disponibles en el momento considerado». Cuando esa información la produce una IA, su fiabilidad se convierte en una cuestión jurídica que ninguna norma regula.</p>
+    <p>El primer tratado internacional vinculante sobre IA tampoco cubre el hueco:</p>
+    <blockquote>
+      <p>«No entran en el ámbito de aplicación del presente Convenio las materias relativas a la defensa nacional.»</p>
+      <footer><span class="ref">Convenio Marco del Consejo de Europa sobre IA, art. 3.4</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+  </section>
+  <section aria-labelledby="t-i3">
+    <span class="etiqueta"><span class="hallazgo-num">I.3</span></span>
+    <h2 id="t-i3">Lo que desaparece en uso militar</h2>
+    <p>Un sistema de alto riesgo en uso civil o policial tiene que cumplir 19 obligaciones. He comparado cada una con lo que queda cuando el mismo tipo de sistema se usa con fines exclusivamente militares.</p>
+    <div class="cifras">
+      <div class="cifra"><b>19</b><span>obligaciones en uso civil</span></div>
+      <div class="cifra"><b>12</b><span>no existen en uso militar</span></div>
+      <div class="cifra"><b>5</b><span>solo indirectamente</span></div>
+      <div class="cifra"><b>2</b><span>parcialmente</span></div>
+    </div>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Obligación</th><th>Reglamento de IA</th><th>En uso militar</th></tr></thead>
+        <tbody>
+          <tr><td>Gestión de riesgos durante toda la vida del sistema</td><td class="num"><span class="ref">art. 9.1</span></td><td><span class="pill p-medio">Parcial</span> revisión del art. 36</td></tr>
+          <tr><td>Calidad de los datos y control de sesgos</td><td class="num"><span class="ref">art. 10.2.f)</span></td><td><span class="pill p-mal">No existe</span></td></tr>
+          <tr><td>Registros automáticos (trazabilidad)</td><td class="num"><span class="ref">art. 12.1</span></td><td><span class="pill p-mal">No existe</span></td></tr>
+          <tr><td>Transparencia e instrucciones de uso</td><td class="num"><span class="ref">art. 13.1</span></td><td><span class="pill p-mal">No existe</span></td></tr>
+          <tr><td>Supervisión humana</td><td class="num"><span class="ref">art. 14.1</span></td><td><span class="pill p-medio">Indirecta</span> precauciones del art. 57</td></tr>
+          <tr><td>Precisión, solidez y ciberseguridad</td><td class="num"><span class="ref">art. 15.1</span></td><td><span class="pill p-medio">Indirecta</span></td></tr>
+          <tr><td>Evaluación de impacto en derechos fundamentales</td><td class="num"><span class="ref">art. 27.1</span></td><td><span class="pill p-medio">Indirecta</span> proporcionalidad ataque por ataque</td></tr>
+          <tr><td>Registro en la base de datos de la UE</td><td class="num"><span class="ref">art. 49.1</span></td><td><span class="pill p-mal">No existe</span></td></tr>
+          <tr><td>Notificación de incidentes graves</td><td class="num"><span class="ref">art. 73.1</span></td><td><span class="pill p-mal">No existe</span></td></tr>
+          <tr><td>Derecho a reclamar y a una explicación</td><td class="num"><span class="ref">arts. 85 y 86.1</span></td><td><span class="pill p-mal">No existe</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La tabla recoge diez de las diecinueve. La lista completa, con la cita de cada artículo, está en la herramienta.</p>
+  </section>
+  <section aria-labelledby="t-i4">
+    <span class="etiqueta"><span class="hallazgo-num">I.4</span></span>
+    <h2 id="t-i4">Las consecuencias: el peligro para la comunidad internacional</h2>
+    <ul class="lista">
+      <li><span class="pill p-mal">Alta</span> <strong>Hueco de responsabilidad.</strong> Un Derecho penal pensado para la intención humana no encaja los errores de una máquina. Si nadie responde, nadie tiene incentivos para evitar el siguiente.</li>
+      <li><span class="pill p-mal">Alta</span> <strong>Errores de distinción a escala.</strong> Un sesgo en los datos no produce un error aislado, sino miles iguales.</li>
+      <li><span class="pill p-mal">Alta</span> <strong>Opacidad.</strong> Sin registros ni inscripción en ningún registro, ni los tribunales ni la comunidad internacional pueden saber cómo fallan estos sistemas.</li>
+      <li><span class="pill p-medio">Media</span> <strong>Proliferación por exportación.</strong> El software se copia y se vende con facilidad; los controles europeos solo obligan a los Estados de la UE.</li>
+      <li><span class="pill p-medio">Media</span> <strong>Fragmentación.</strong> Sin un tratado que cubra la defensa, cada Estado fija sus propias reglas.</li>
+      <li><span class="pill p-medio">Media</span> <strong>Poder privado sin estatuto propio.</strong> El Derecho humanitario obliga a los Estados y el penal a las personas; las empresas que diseñan estos sistemas no tienen obligaciones propias en ninguno de los dos.</li>
+    </ul>
+    <p>Son riesgos que se deducen de las normas citadas, no hechos comprobados. La Asamblea General de la ONU señala varios de ellos en sus resoluciones sobre IA militar (apartado II.1).</p>
+  </section>
+  <section class="parte" aria-labelledby="t-parte2">
+    <span class="etiqueta">Parte II</span>
+    <h2 class="titulo-parte" id="t-parte2">La actuación de las organizaciones internacionales</h2>
+    <p>Qué están haciendo Naciones Unidas y la Unión Europea, con qué instrumentos y con qué límites, y qué piden otras regiones del mundo.</p>
+  </section>
+
+  <section aria-labelledby="t-ii1">
+    <span class="etiqueta"><span class="hallazgo-num">II.1</span></span>
+    <h2 id="t-ii1">En la ONU se debate, pero nada obliga</h2>
+    <p>El considerando 24 remite al Derecho internacional público. He seguido esa remisión hasta Naciones Unidas, que es donde los Estados discuten hoy la IA militar.</p>
+
+    <h3>La base: la Carta de las Naciones Unidas</h3>
+    <p>La Carta no menciona la IA, pero fija el marco. Prohíbe recurrir «a la amenaza o al uso de la fuerza contra la integridad territorial o la independencia política de cualquier Estado» (art. 2.4), salvo la legítima defensa (art. 51), y atribuye a la ONU la regulación de los armamentos. La IA no cambia cuándo se puede usar la fuerza, pero sí cómo se usa.</p>
+    <blockquote>
+      <p>«La Asamblea General podrá considerar los principios generales de la cooperación en el mantenimiento de la paz y la seguridad internacionales, incluso los principios que rigen el desarme y la regulación de los armamentos, y podrá también hacer recomendaciones […]»</p>
+      <footer><span class="ref">Carta de las Naciones Unidas, art. 11.1</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>Esa es la clave: la Asamblea General puede <strong>recomendar</strong>, no obligar.</p>
+
+    <h3>La Asamblea General: dos resoluciones sobre IA militar</h3>
+    <p>En diciembre de 2024 y diciembre de 2025 la Asamblea General aprobó las resoluciones 79/239 y 80/58, ambas tituladas «La inteligencia artificial en el ámbito militar y sus implicaciones para la paz y la seguridad internacionales».</p>
+    <blockquote>
+      <p>«Afirma que el derecho internacional, incluidos la Carta de las Naciones Unidas, el derecho internacional humanitario y el derecho internacional de los derechos humanos, se aplica a las cuestiones que por él se rigen y que surgen a lo largo de todas las etapas […] del ciclo de vida de la inteligencia artificial»</p>
+      <footer><span class="ref">Resolución 79/239, párr. 1</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>Ese ciclo de vida incluye expresamente las fases de «venta, adquisición, uso y desmantelamiento»: el terreno donde actúan las empresas. Y los riesgos que enumera la Asamblea coinciden con los de este informe: «el riesgo de una carrera armamentista, un error de cálculo, la reducción del umbral de conflicto y la escalada del conflicto, la proliferación a agentes no estatales», además de los «sesgos en los conjuntos de datos u otros sesgos algorítmicos».</p>
+    <p class="clave"><strong>El espejo.</strong> El Reglamento europeo regula la IA civil y excluye la militar. La resolución de la ONU trata la IA militar y advierte de que «no comprende la inteligencia artificial en el ámbito civil». Cada mitad está cubierta por un instrumento distinto, pero solo la civil tiene obligaciones vinculantes. La resolución 80/58 se limita a convocar en 2026 unos «intercambios oficiosos en Ginebra» de tres días, abiertos también a la industria.</p>
+
+    <h3>Las armas autónomas: una decisión de este mes</h3>
+    <p>En el marco de la Convención sobre Ciertas Armas Convencionales de 1980 (ratificada por España), un Grupo de Expertos Gubernamentales estudia desde hace años los sistemas de armas autónomos letales. En 2019 adoptó unos principios rectores, no vinculantes, que responden directamente al hueco de responsabilidad descrito en el apartado III.2:</p>
+    <blockquote>
+      <p>«[…] ya que la obligación de rendir cuentas no puede transferirse a las máquinas. Esa consideración debería tenerse en cuenta durante todo el ciclo de vida del sistema de armas»</p>
+      <footer><span class="ref">Principios rectores de 2019 (CCW/MSP/2019/9, anexo III), principio b)</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>El 4 de septiembre de 2026 el grupo adoptó su informe final (CCW/GGE.1/2026/3). Recomienda que la <strong>Séptima Conferencia de Examen, en Ginebra del 16 al 20 de noviembre de 2026</strong>, considere y respalde un conjunto de elementos de un instrumento «sin prejuzgar su naturaleza» (traducción propia del original en inglés). Es decir, todavía no se sabe si habrá un tratado vinculante.</p>
+    <p class="clave"><strong>Maven Smart System, el sistema de Palantir que usa la OTAN (apartado III.1), no es un arma autónoma.</strong> Según la OTAN, sirve para la fusión de inteligencia, la selección de objetivos y la toma de decisiones acelerada, pero las decisiones las toman personas. Por eso no entraría en la negociación sobre armas autónomas, sino en el ámbito de la resolución 79/239, que incluye los sistemas que apoyan las operaciones militares y solo prevé diálogo. Los sistemas de apoyo a la decisión, que son los más extendidos y los que venden empresas como Palantir, están en el carril más débil del Derecho internacional.</p>
+
+    <h3>La responsabilidad del Estado por lo que hacen las empresas</h3>
+    <p>Los Artículos sobre la responsabilidad del Estado de la Comisión de Derecho Internacional, que la Asamblea General «señala a la atención de los gobiernos» (resolución 56/83), aportan dos piezas para entender la posición de las empresas que trabajan para ejércitos:</p>
+    <blockquote>
+      <p>«Se considerará hecho del Estado según el derecho internacional el comportamiento de una persona o de un grupo de personas si esa persona o ese grupo de personas actúa de hecho por instrucciones o bajo la dirección o el control de ese Estado al observar ese comportamiento.»</p>
+      <footer><span class="ref">Artículos sobre responsabilidad del Estado, art. 8</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>Si la empresa actúa por instrucciones del ejército, su conducta se atribuye al Estado: responde el Estado, no ella. Y según el art. 16, el Estado que presta ayuda o asistencia a otro en un hecho ilícito, conociendo las circunstancias, también responde. Es la base internacional del control de exportaciones del apartado II.2.</p>
+
+    <h3>El suelo mínimo: la cláusula Martens</h3>
+    <p>Un matiz importante para no exagerar la palabra «vacío». Lo que falta son reglas específicas, no todo el Derecho:</p>
+    <blockquote>
+      <p>«En los casos no previstos en el presente Protocolo o en otros acuerdos internacionales, las personas civiles y los combatientes quedan bajo la protección y el imperio de los principios del derecho de gentes derivados de los usos establecidos, de los principios de humanidad y de los dictados de la conciencia pública.»</p>
+      <footer><span class="ref">Protocolo Adicional I, art. 1.2</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+  </section>
+  <section aria-labelledby="t-ii2">
+    <span class="etiqueta"><span class="hallazgo-num">II.2</span></span>
+    <h2 id="t-ii2">La Unión Europea: regula la IA civil, no la militar</h2>
+    <p>La UE es la única organización que ha aprobado normas obligatorias sobre IA, con un enfoque por niveles de riesgo: prácticas prohibidas, sistemas de alto riesgo con obligaciones detalladas y obligaciones generales para el resto. Pero se detiene en la frontera militar, porque los Tratados reservan la seguridad nacional a los Estados:</p>
+    <blockquote>
+      <p>«En particular, la seguridad nacional seguirá siendo responsabilidad exclusiva de cada Estado miembro.»</p>
+      <footer><span class="ref">Tratado de la Unión Europea, art. 4.2</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>Los Tratados añaden una excepción específica para la industria de defensa: cada Estado puede adoptar las medidas que estime necesarias para proteger los intereses esenciales de su seguridad «que se refieran a la producción o al comercio de armas, municiones y material de guerra» (TFUE, art. 346.1.b).</p>
+    <h3>Lo que la UE sí controla: las exportaciones</h3>
+    <p>En lo militar, la UE solo actúa de forma indirecta. Sus Estados deben denegar una licencia de exportación de tecnología militar si existe «un riego manifiesto» (así figura en el texto oficial) de que pueda usarse para cometer violaciones graves del Derecho internacional humanitario (Posición Común 2008/944/PESC, criterio 2.c). Controla a quién se vende, pero no cómo se diseña ni cómo se usa.</p>
+    <h3>La reforma de 2026 no toca la exclusión militar</h3>
+    <p>El Reglamento (UE) 2026/1744, conocido como Ómnibus digital sobre IA y publicado el 24 de julio de 2026, modificó el Reglamento de IA. Al revisarlo comprobé tres cosas: no cambia el art. 2.3 ni el art. 5.1.h); sustituye el art. 4 (alfabetización en IA); y retrasa las obligaciones de alto riesgo del anexo III.</p>
+    <blockquote>
+      <p>«2 de diciembre de 2027 en lo que respecta a los sistemas de IA clasificados como de alto riesgo en virtud del artículo 6, apartado 2, y el anexo III»</p>
+      <footer><span class="ref">Reglamento (UE) 2026/1744, art. 1</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p>Como el BOE publica el Reglamento de IA tal como se aprobó en 2024, la herramienta avisa cuando una cita apunta a un apartado modificado.</p>
+    <p class="clave"><strong>Dos organizaciones, dos mitades.</strong> La UE obliga, pero solo en lo civil. La ONU trata lo militar, pero solo recomienda. Ninguna de las dos impone hoy obligaciones específicas a la IA militar.</p>
+  </section>
+  <section aria-labelledby="t-ii3">
+    <span class="etiqueta"><span class="hallazgo-num">II.3</span></span>
+    <h2 id="t-ii3">Las otras voces: Asia, África y América Latina</h2>
+    <p>El debate no es solo europeo o estadounidense. Varios bloques regionales han fijado posición, y casi todos piden más de lo que hoy existe.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Región</th><th>Texto</th><th>Qué pide</th><th>Comprobado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Asia</strong></td><td>ASEAN: declaración de sus ministros de Defensa sobre la IA en el sector de la defensa (Penang, 26 de febrero de 2025)</td><td>No se opone a la IA militar, pero pide «salvaguardias» de juicio y control humano sobre el uso de la fuerza y advierte de la carrera armamentista, el error de cálculo, la dependencia excesiva y la reducción del umbral de conflicto. Es voluntaria</td><td><span class="pill p-ok">Texto oficial</span></td></tr>
+          <tr><td><strong>África</strong></td><td>CEDEAO: Comunicado de Freetown (Sierra Leona, 17 y 18 de abril de 2024)</td><td>Apoya la negociación urgente de un instrumento jurídicamente vinculante sobre armas autónomas y estándares regionales de rendición de cuentas para su compra y despliegue</td><td><span class="pill p-ok">Documento oficial ante la ONU</span></td></tr>
+          <tr><td><strong>América Latina y el Caribe</strong></td><td>Comunicado de Belén (Costa Rica, febrero de 2023) y Declaración de CARICOM (septiembre de 2023)</td><td>Piden negociar un instrumento vinculante, con prohibiciones y regulaciones, y mantener un «control humano significativo» sobre el uso de la fuerza</td><td><span class="pill p-medio">Fuentes secundarias</span></td></tr>
+          <tr><td><strong>China</strong> (Estado)</td><td>Posición ante la Convención sobre Ciertas Armas Convencionales</td><td>Solo prohibiría las armas autónomas «inaceptables», que deben reunir a la vez cinco criterios. Apoyó la resolución 79/239 y se abstuvo en la de armas autónomas de 2025</td><td><span class="pill p-medio">Fuentes secundarias</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="clave"><strong>Dos bloques.</strong> África y América Latina piden un tratado obligatorio. Asia (la ASEAN y China) se sitúa más cerca de la autorregulación y de prohibiciones muy acotadas. Para una empresa como Palantir, los primeros serían los interlocutores más críticos en Ginebra.</p>
+  </section>
+
+  <section class="parte" aria-labelledby="t-parte3">
+    <span class="etiqueta">Parte III</span>
+    <h2 class="titulo-parte" id="t-parte3">Las empresas: el caso Palantir</h2>
+    <p>Cómo afecta el vacío a las empresas que desarrollan IA para defensa, con los usos reales de Palantir, y cómo defendería yo su actividad ante las organizaciones internacionales.</p>
+  </section>
+
+  <section aria-labelledby="t-iii1">
+    <span class="etiqueta"><span class="hallazgo-num">III.1</span></span>
+    <h2 id="t-iii1">Una empresa, tres usos, tres leyes</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Uso de Palantir</th><th>Régimen</th><th>Fundamento</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Policía.</strong> El estado alemán de Hesse usa el programa Gotham con el nombre «hessenDATA» para analizar sus bases de datos policiales</td><td><span class="pill p-medio">Alto riesgo</span></td><td><span class="ref">art. 6.2</span> y <span class="ref">anexo III, punto 6</span>, si encaja en la definición de sistema de IA (<span class="ref">art. 3.1</span>)</td></tr>
+          <tr><td><strong>Militar.</strong> La OTAN usa Maven Smart System NATO para fusión de inteligencia, selección de objetivos y toma de decisiones</td><td><span class="pill p-neutro">Fuera del Reglamento</span></td><td><span class="ref">art. 2.3</span> y <span class="ref">considerando 24</span>: solo el Derecho internacional</td></tr>
+          <tr><td><strong>Civil.</strong> Airbus construyó Skywise, su plataforma de datos de aviación, sobre Foundry</td><td><span class="pill p-ok">Riesgo mínimo</span></td><td>No figura entre los usos del <span class="ref">anexo III</span>; solo obligaciones generales</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>La policía de Hesse: un uso controlado por los tribunales</h3>
+    <p>Según la sentencia del Tribunal Constitucional Federal alemán de 16 de febrero de 2023, Hesse compró en 2017 el programa Gotham de Palantir y lo usa con el nombre «hessenDATA». En el juicio, el Ministerio del Interior de Hesse explicó que 2.099 personas tenían acceso a la plataforma y que se usaba en unos 14.000 casos al año. El Tribunal declaró que la ley que permitía ese análisis automatizado era incompatible con la Ley Fundamental y exigió límites más estrictos.</p>
+    <p>Con el Reglamento de IA, un uso así entraría en el anexo III, punto 6, que incluye los sistemas policiales destinados a evaluar el riesgo de que una persona cometa un delito o a «elaborar perfiles de personas físicas», siempre que el sistema infiera resultados como «predicciones, contenidos, recomendaciones o decisiones» (art. 3.1). Sería de alto riesgo, con todas sus obligaciones desde el 2 de diciembre de 2027.</p>
+
+    <h3>La OTAN: el mismo tipo de empresa, sin Reglamento</h3>
+    <p>La Agencia de Comunicaciones e Información de la OTAN cerró el 25 de marzo de 2025 la compra de Maven Smart System NATO, una versión del sistema de IA de Palantir, para el Mando Aliado de Operaciones. Según la OTAN, sirve para la «fusión de inteligencia y selección de objetivos, conocimiento del campo de batalla y planificación, y toma de decisiones acelerada» (traducción propia). Es un uso militar, así que el Reglamento europeo no se aplica (art. 2.3). España es miembro de la OTAN.</p>
+
+    <h3>Airbus: el uso civil más corriente</h3>
+    <p>Airbus lanzó en 2017, en colaboración con Palantir, Skywise, una plataforma de datos de aviación basada en Foundry que reúne datos de aerolíneas para mejorar sus operaciones. No es un uso del anexo III, así que con los datos públicos sería de riesgo mínimo: entra en el Reglamento, pero apenas con obligaciones generales como promover la formación en IA del personal.</p>
+
+    <p class="clave"><strong>La paradoja:</strong> el uso con más capacidad de afectar a la vida de las personas, el de apoyar la selección de objetivos en un conflicto armado, es el único de los tres al que el Reglamento europeo no exige nada. La policía de Hesse tiene encima al Tribunal Constitucional y al Reglamento; la OTAN, solo los principios generales del Derecho internacional.</p>
+  </section>
+  <section aria-labelledby="t-iii2">
+    <span class="etiqueta"><span class="hallazgo-num">III.2</span></span>
+    <h2 id="t-iii2">Si la máquina se equivoca, la empresa no responde</h2>
+    <p class="clave"><strong>Escenario hipotético.</strong> Para analizar la responsabilidad uso un caso inventado, con una empresa ficticia. No se refiere a Palantir ni a ningún sistema real, y no se atribuye ninguna conducta a ninguna empresa: el análisis vale para cualquier proveedor.</p>
+    <p>VIGÍA, un sistema de visión artificial fabricado por la empresa ficticia Atalaya Defensa, S.L., marca un autobús civil como vehículo militar. El analista confía en la detección y el autobús acaba siendo atacado. Nadie quería atacar a civiles.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Quién</th><th>¿Responde?</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>El Estado</td><td><span class="pill p-ok">Sí</span></td><td>Responde de los actos de sus fuerzas armadas y debe indemnizar (<span class="ref">PA I, art. 91</span>), pero ante otros Estados y sin explicar cómo falló la máquina</td></tr>
+          <tr><td>El mando militar</td><td><span class="pill p-medio">Indirectamente</span></td><td>Si sabía o debía saber y no lo impidió (<span class="ref">Estatuto de Roma, art. 28</span>; <span class="ref">Código Penal, art. 615 bis</span>)</td></tr>
+          <tr><td>El analista</td><td><span class="pill p-medio">Solo con intención</span></td><td>Los crímenes de guerra exigen «intención y conocimiento» (<span class="ref">Estatuto de Roma, art. 30.1</span>)</td></tr>
+          <tr><td>La empresa</td><td><span class="pill p-mal">No</span></td><td>Sin obligaciones de IA (<span class="ref">art. 2.3</span>); la Corte solo juzga a personas físicas; el Código Penal no prevé su responsabilidad en estos delitos</td></tr>
+          <tr><td>Directivos e ingenieros</td><td><span class="pill p-medio">Solo con intención</span></td><td>Como cómplices o cooperadores (<span class="ref">Estatuto de Roma, art. 25.3.c</span>; <span class="ref">Código Penal, arts. 28 y 29</span>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <blockquote>
+      <p>«De conformidad con el presente Estatuto, la Corte tendrá competencia respecto de las personas naturales.»</p>
+      <footer><span class="ref">Estatuto de Roma, art. 25.1</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <blockquote>
+      <p>«En los supuestos previstos en este Código, las personas jurídicas serán penalmente responsables […]»</p>
+      <footer><span class="ref">Código Penal, art. 31 bis.1</span><span class="verif">✓ verificada</span></footer>
+    </blockquote>
+    <p class="clave"><strong>El descubrimiento:</strong> he revisado los arts. 608 a 615 bis del Código Penal (delitos contra las personas protegidas en caso de conflicto armado) y ninguno prevé la responsabilidad de las personas jurídicas. En uso civil, el mismo error obligaría a notificar el incidente (art. 73) y expondría a la empresa a multas (art. 99). En uso militar, la responsabilidad se diluye. Es el <strong>hueco de responsabilidad</strong> de la IA militar.</p>
+  </section>
+  <section aria-labelledby="t-iii3">
+    <span class="etiqueta"><span class="hallazgo-num">III.3</span></span>
+    <h2 id="t-iii3">Cómo responderían empresas y Estados</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>La empresa</th><th>Los Estados</th></tr></thead>
+        <tbody>
+          <tr><td>Vender solo a defensa para quedar fuera del Reglamento: el vacío incentiva separar las líneas de producto</td><td>Aplicar la revisión del art. 36 también a sistemas de apoyo a la decisión, con sus asesores jurídicos (<span class="ref">art. 82</span>)</td></tr>
+          <tr><td>Ofrecer registros y confirmación humana como argumento de venta ante clientes democráticos</td><td>Traducir su deber de «respetar y hacer respetar» el Protocolo (<span class="ref">art. 1.1</span>) en requisitos de contratación</td></tr>
+          <tr><td>Trasladar el riesgo al cliente por contrato</td><td>Denegar exportaciones con riesgo manifiesto de violaciones graves del Derecho humanitario (<span class="ref">Posición Común 2008/944/PESC, criterio 2.c</span>)</td></tr>
+          <tr><td></td><td>O, en sentido contrario, invocar la seguridad nacional para no revelar qué sistemas usan (<span class="ref">Convenio del Consejo de Europa, art. 3.2</span>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="t-iii4">
+    <span class="etiqueta"><span class="hallazgo-num">III.4</span></span>
+    <h2 id="t-iii4">Mi defensa como jurista de Palantir ante las organizaciones internacionales</h2>
+    <p class="clave"><strong>Ejercicio académico.</strong> No represento a Palantir ni hablo en su nombre. Planteo la posición que yo defendería si fuera jurista de la empresa ante los intercambios sobre IA militar de la ONU en Ginebra y ante las instituciones de la UE. Todas las bases citadas están verificadas en los textos oficiales.</p>
+
+    <div class="alegato">
+      <h3>Ante Naciones Unidas</h3>
+      <ol>
+        <li><strong>Aceptaría el marco desde el principio.</strong> Palantir no discute que el Derecho internacional, incluido el humanitario, se aplica a toda la vida de sus sistemas, como afirma la Asamblea General (resolución 79/239, párr. 1). Empezar reconociéndolo da credibilidad a todo lo demás.</li>
+        <li><strong>Distinguiría el apoyo a la decisión de las armas autónomas.</strong> Maven Smart System no dispara ni decide: ayuda a personas a analizar información. Los principios de 2019 sitúan la clave en «la interacción entre el ser humano y la máquina» y en que los sistemas funcionen «dentro de una cadena responsable de mando y control humano». Pediría que la negociación de la Convención sobre Ciertas Armas Convencionales se centre en las armas autónomas y no se extienda sin más a estos sistemas.</li>
+        <li><strong>Defendería que la IA puede ayudar a cumplir el Derecho humanitario.</strong> La propia Asamblea General reconoce sus posibles beneficios «en las áreas de cumplimiento del derecho internacional humanitario, incluida la protección de los civiles y los bienes de carácter civil en los conflictos armados». El Protocolo I obliga a «hacer todo lo que sea factible para verificar» que un objetivo no es civil (art. 57.2.a); un buen sistema de análisis puede hacer esa verificación más completa.</li>
+        <li><strong>Recordaría quién decide y quién responde.</strong> Cuando la empresa trabaja por instrucciones de un Estado, su conducta se atribuye al Estado (Artículos sobre responsabilidad del Estado, art. 8), que responde de los actos de sus fuerzas armadas (Protocolo I, art. 91). La responsabilidad de las decisiones es de los Estados y de sus mandos, no del software.</li>
+        <li><strong>Pediría reglas comunes en lugar de un mosaico nacional.</strong> La resolución 80/58 abre los intercambios de Ginebra a «la industria». Participaría con propuestas técnicas concretas: para una empresa que trabaja con muchos países, unas pautas comunes son preferibles a reglas distintas en cada uno.</li>
+      </ol>
+
+      <h3>Ante la Unión Europea</h3>
+      <ol start="6">
+        <li><strong>Respetaría el reparto de competencias.</strong> La exclusión militar del Reglamento se basa en que la seguridad nacional es «responsabilidad exclusiva de cada Estado miembro» (TUE, art. 4.2; considerando 24). Cualquier regla sobre el uso militar debe venir de los Estados o de acuerdos internacionales, no de una ampliación del Reglamento.</li>
+        <li><strong>Cumpliría plenamente donde el Reglamento sí se aplica.</strong> En los usos policiales, como el de Hesse, aplicaría las obligaciones de alto riesgo y prepararía la empresa para su entrada en vigor el 2 de diciembre de 2027. Mantendría separadas las versiones militares y las civiles para que cada una tenga su régimen claro.</li>
+        <li><strong>Apoyaría los controles de exportación.</strong> Colaboraría con los Estados que deben denegar exportaciones con riesgo de violaciones graves del Derecho humanitario (Posición Común 2008/944/PESC, criterio 2.c): la empresa no tiene interés en que sus sistemas acaben en malas manos.</li>
+      </ol>
+
+      <h3>Lo que ofrecería: cumplir antes de que sea obligatorio</h3>
+      <p>Mi argumento más fuerte no sería jurídico sino práctico: Palantir ofrecería voluntariamente, también en sus contratos militares, lo que el Reglamento exige en el uso civil.</p>
+      <ul class="lista">
+        <li><strong>Registros</strong> de cada recomendación y de quién la aceptó, para que el Estado pueda reconstruir sus decisiones (modelo: art. 12 del Reglamento).</li>
+        <li><strong>Confirmación humana real</strong> antes de actuar sobre un resultado, con formación sobre el «sesgo de automatización» (modelo: art. 14.4).</li>
+        <li><strong>Pruebas de sesgos y de precisión</strong> antes de cada despliegue, compartidas con el cliente (modelo: arts. 10 y 15).</li>
+        <li><strong>Apoyo técnico a la revisión jurídica</strong> que cada Estado debe hacer de los medios de guerra nuevos (Protocolo I, art. 36).</li>
+      </ul>
+      <p>Así respondería a lo que piden la ONU, una IA militar «con rendición de cuentas, segura y fiable» (resolución 80/58), y los principios de 2019, según los cuales «la obligación de rendir cuentas no puede transferirse a las máquinas».</p>
+
+      <h3>Lo que no defendería</h3>
+      <ul class="lista">
+        <li>Ningún uso que vulnere el Derecho internacional humanitario.</li>
+        <li>No usaría como argumento público que las empresas no responden penalmente por crímenes de guerra (Estatuto de Roma, art. 25.1; Código Penal, art. 31 bis). Es jurídicamente cierto, pero ante las organizaciones internacionales destruiría la credibilidad de todo lo anterior.</li>
+        <li>No invocaría el secreto de defensa para negar a los Estados clientes la información que necesitan para controlar el sistema.</li>
+      </ul>
+    </div>
+
+    <p>Las objeciones previsibles a esta posición son los puntos débiles de cada defensa, que recojo en el apartado siguiente.</p>
+  </section>
+
+  <section aria-labelledby="t-iii5">
+    <span class="etiqueta"><span class="hallazgo-num">III.5</span></span>
+    <h2 id="t-iii5">El arsenal completo de defensas y sus puntos débiles</h2>
+    <p>Además de los argumentos del alegato, estas son todas las defensas jurídicas que he identificado, ordenadas por frente, con el punto débil de cada una. Conocer los puntos débiles es lo que permite anticipar las objeciones.</p>
+    <p class="clave"><strong>Son argumentos hipotéticos</strong> que podría usar cualquier proveedor de IA para defensa. No son declaraciones ni posiciones de Palantir, y usarlos no supone ninguna conducta ilícita: forman parte del trabajo normal del equipo jurídico de una empresa.</p>
+    <div class="defensas">
+      <div class="bloque">
+        <h3>1. Frente a una regulación europea de la IA militar</h3>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Defensa</th><th>Argumento y base</th><th>Punto débil</th></tr></thead>
+        <tbody>
+          <tr><td><strong>La UE no tiene competencia</strong></td><td>La seguridad nacional «seguirá siendo responsabilidad exclusiva de cada Estado miembro». El propio considerando 24 justifica la exclusión militar en ese artículo.<br><span class="ref">TUE, art. 4.2 · Reglamento de IA, considerando 24</span></td><td class="debil">Protege a los Estados, no a las empresas. Y la UE sí regula a quienes venden en su mercado: si la versión del sistema se vende también para usos civiles, entra en el Reglamento.</td></tr>
+          <tr><td><strong>Excepción de defensa de los Tratados</strong></td><td>Cada Estado puede adoptar las medidas que estime necesarias para proteger «los intereses esenciales de su seguridad» en lo relativo «a la producción o al comercio de armas, municiones y material de guerra».<br><span class="ref">TFUE, art. 346.1.b</span></td><td class="debil">La invoca el Estado, no la empresa. Y el mismo artículo prohíbe alterar la competencia en productos «que no estén destinados a fines específicamente militares».</td></tr>
+          <tr><td><strong>Separar las líneas de producto</strong></td><td>Vender versiones exclusivamente militares, distintas de las civiles, para que no sean de uso dual.<br><span class="ref">Reglamento de IA, art. 2.3 y considerando 24</span></td><td class="debil">Si la misma versión se comercializa también para fines civiles o policiales, entra en el Reglamento. Mantener la separación exige disciplina técnica y comercial.</td></tr>
+          <tr><td><strong>Secreto de defensa</strong></td><td>Ningún Estado está obligado a facilitar información «cuya divulgación considere contraria a los intereses esenciales de su seguridad». Limita las exigencias de transparencia y registro.<br><span class="ref">TFUE, art. 346.1.a</span></td><td class="debil">Es una facultad del Estado. No sirve en los usos policiales o civiles, donde el Reglamento sí exige transparencia y registro.</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <div class="bloque">
+        <h3>2. En los usos civiles y policiales, donde el Reglamento ya se aplica</h3>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Defensa</th><th>Argumento y base</th><th>Punto débil</th></tr></thead>
+        <tbody>
+          <tr><td><strong>«No es un sistema de IA»</strong></td><td>Argumentar que plataformas como Gotham o Foundry integran y muestran datos, pero no infieren «predicciones, contenidos, recomendaciones o decisiones». Si no son IA, el Reglamento no se aplica.<br><span class="ref">Reglamento de IA, art. 3.1</span></td><td class="debil">Depende de las funciones concretas: si el sistema predice o recomienda, encaja. Y en Alemania el Tribunal Constitucional ya exigió límites estrictos al análisis automatizado, sea o no IA.</td></tr>
+          <tr><td><strong>«Solo prepara la decisión»</strong></td><td>Un sistema del anexo III no es de alto riesgo si no influye sustancialmente en la decisión: por ejemplo, si solo hace una tarea preparatoria.<br><span class="ref">Reglamento de IA, art. 6.3</span></td><td class="debil">No vale si elabora perfiles: entonces «siempre se considerarán de alto riesgo». Y el proveedor debe documentar la excepción antes de comercializar el sistema (art. 6.4).</td></tr>
+          <tr><td><strong>Fase de investigación y desarrollo</strong></td><td>El Reglamento no se aplica a la investigación, prueba o desarrollo antes de comercializar el sistema.<br><span class="ref">Reglamento de IA, art. 2.8</span></td><td class="debil">«Las pruebas en condiciones reales no estarán cubiertas por esa exclusión.»</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <div class="bloque">
+        <h3>3. Frente a un instrumento de Naciones Unidas</h3>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Defensa</th><th>Argumento y base</th><th>Punto débil</th></tr></thead>
+        <tbody>
+          <tr><td><strong>«Ya hay Derecho aplicable»</strong></td><td>La propia Asamblea General afirma que el Derecho internacional, incluido el humanitario, ya se aplica a toda la vida de la IA militar. No haría falta un tratado nuevo.<br><span class="ref">Resolución 79/239, párr. 1</span></td><td class="debil">Ese Derecho no tiene reglas específicas sobre IA (apartado I.2), y la misma resolución reconoce «la urgente necesidad» de abordar las armas autónomas.</td></tr>
+          <tr><td><strong>«No es un arma autónoma: decide una persona»</strong></td><td>Un sistema de apoyo a la decisión no entraría en la negociación sobre armas autónomas de la Convención sobre Ciertas Armas Convencionales.<br><span class="ref">Principios rectores de 2019, principio b)</span></td><td class="debil">El control humano tiene que ser real. Si el analista se limita a confirmar lo que propone la máquina («sesgo de automatización», art. 14.4.b del Reglamento), la defensa pierde fuerza.</td></tr>
+          <tr><td><strong>Participar y dar forma al debate</strong></td><td>La resolución 80/58 abre los intercambios de Ginebra de 2026 a «la industria». La empresa puede aportar su experiencia técnica e influir en los estándares.<br><span class="ref">Resolución 80/58, párr. 10</span></td><td class="debil">Si la industria pesa demasiado en sus propias reglas, se resiente la legitimidad del resultado. Exige transparencia.</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <div class="bloque">
+        <h3>4. Frente a una reclamación de responsabilidad</h3>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Defensa</th><th>Argumento y base</th><th>Punto débil</th></tr></thead>
+        <tbody>
+          <tr><td><strong>«Actuamos por instrucciones del Estado»</strong></td><td>El comportamiento de quien actúa por instrucciones o bajo el control de un Estado se considera hecho del Estado.<br><span class="ref">Artículos sobre responsabilidad del Estado, art. 8</span></td><td class="debil">Traslada la responsabilidad internacional al Estado, pero no protege a los directivos ante el Derecho penal.</td></tr>
+          <tr><td><strong>Las empresas no responden penalmente por crímenes de guerra</strong></td><td>La Corte Penal Internacional solo juzga a personas físicas, y el Código Penal español no prevé la responsabilidad de las personas jurídicas en estos delitos.<br><span class="ref">Estatuto de Roma, art. 25.1 · Código Penal, art. 31 bis.1</span></td><td class="debil">Los directivos sí pueden responder como cómplices si actuaron con intención, por ejemplo, si suministraron los medios a sabiendas (Estatuto de Roma, art. 25.3.c). Y quedan los riesgos contractuales, civiles y de reputación.</td></tr>
+          <tr><td><strong>Limitar el uso por contrato</strong></td><td>Cláusulas que definen los usos permitidos y hacen responsable al cliente del uso final.<br><span class="ref">Libertad contractual</span></td><td class="debil">Reduce el riesgo de la empresa frente al cliente, pero no ante las víctimas ni ante la opinión pública.</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </div>
+  </section>
+  <section class="conclusion" aria-labelledby="t-conclusion">
+    <span class="etiqueta">Conclusión</span>
+    <h2 id="t-conclusion">Tecnología y defensa van juntas, pero hoy van sin reglas</h2>
+    <p>La regulación de la IA militar tiene una carencia clara: la ley europea se detiene en la frontera militar y el Derecho internacional al que remite no tiene reglas específicas sobre IA.</p>
+    <p>Las organizaciones internacionales se reparten el problema sin cerrarlo. La Unión Europea obliga, pero solo en lo civil; la ONU trata lo militar, pero solo recomienda. La Conferencia de Examen de Ginebra dirá en noviembre de 2026 si las armas autónomas tendrán un instrumento propio; los sistemas de apoyo a la decisión, como el de la OTAN, seguirán en el terreno del diálogo.</p>
+    <p>Para empresas como Palantir, el vacío es a la vez una ventaja y un riesgo: hoy apenas tienen obligaciones en lo militar, pero mañana pueden tenerlas, y su reputación depende de cómo se comporten mientras tanto. Por eso mi defensa como jurista de la empresa no se basaría en aprovechar el vacío, sino en cerrarlo voluntariamente: <strong>trazabilidad, control humano y alguien que responda cuando falla</strong>. Si la IA de las democracias quiere distinguirse de la de sus rivales, la diferencia tiene que estar en el Derecho.</p>
+  </section>
+
+  <section aria-labelledby="t-limites">
+    <span class="etiqueta">Límites</span>
+    <h2 id="t-limites">Lo que este informe no cubre</h2>
+    <ul class="lista">
+      <li>Analiza Derecho escrito y documentos oficiales de la ONU. No estudia el Derecho internacional consuetudinario (salvo la cláusula Martens) ni el Derecho internacional de los derechos humanos.</li>
+      <li>Las citas de resoluciones de la ONU se comprueban sobre el documento completo, no párrafo a párrafo. El informe final del Grupo de Expertos solo se ha consultado en inglés y su cita es una traducción propia.</li>
+      <li>El informe se cierra antes de la Conferencia de Examen del 16 al 20 de noviembre de 2026: su resultado no está incluido.</li>
+      <li>No analiza la responsabilidad civil o contractual de las empresas, ni el control de exportaciones de productos de doble uso (Reglamento (UE) 2021/821).</li>
+      <li>La frontera entre seguridad pública (dentro del Reglamento) y seguridad nacional (fuera) no está definida y merece un estudio propio.</li>
+      <li>Es un trabajo de aprendizaje, no un dictamen. Las clasificaciones de los usos de Palantir dependen de datos técnicos que no son públicos (por ejemplo, si cada sistema encaja en la definición de sistema de IA del art. 3.1) y podrían cambiar con ellos.</li>
+      <li>No se atribuye a Palantir ni a sus clientes ninguna infracción. El escenario del error usa una empresa y un sistema ficticios.</li>
+      <li>La defensa del apartado III.4 es un ejercicio académico: no represento a Palantir ni recoge posiciones de la empresa.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="t-fuentes">
+    <span class="etiqueta">Fuentes</span>
+    <h2 id="t-fuentes">Textos oficiales</h2>
+    <ul class="lista fuentes">
+      <li><a href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079">Reglamento (UE) 2024/1689 de Inteligencia Artificial</a> · DOUE L, 12 de julio de 2024 (copia del BOE)</li>
+      <li><a href="https://www.boe.es/doue/2026/1744/L00001-00041.pdf">Reglamento (UE) 2026/1744, Ómnibus digital sobre IA</a> · DOUE L, 24 de julio de 2026</li>
+      <li><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-1989-17696">Protocolo Adicional I a los Convenios de Ginebra</a> · BOE núm. 177, de 26 de julio de 1989</li>
+      <li><a href="https://www.boe.es/doue/2026/1081/L00001-00013.pdf">Convenio Marco del Consejo de Europa sobre Inteligencia Artificial</a> · DOUE L 2026/1081, de 13 de mayo de 2026</li>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-10139">Estatuto de Roma de la Corte Penal Internacional</a> · BOE núm. 126, de 27 de mayo de 2002 (texto consolidado)</li>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444">Código Penal (Ley Orgánica 10/1995)</a> · texto consolidado</li>
+      <li><a href="https://www.boe.es/doue/2016/202/Z00001-00388.pdf">Tratado de la Unión Europea y Tratado de Funcionamiento de la Unión Europea (versiones consolidadas)</a> · DOUE C 202, de 7 de junio de 2016 (copia del BOE)</li>
+      <li><a href="https://www.boe.es/doue/2008/335/L00099-00103.pdf">Posición Común 2008/944/PESC</a> · DOUE L 335, de 13 de diciembre de 2008</li>
+    </ul>
+    <h3>Naciones Unidas</h3>
+    <ul class="lista fuentes">
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1990-27553">Carta de las Naciones Unidas</a> · BOE núm. 275, de 16 de noviembre de 1990 (texto consolidado)</li>
+      <li><a href="https://docs.un.org/es/A/RES/79/239">Resolución 79/239 de la Asamblea General</a> · La IA en el ámbito militar, 24 de diciembre de 2024</li>
+      <li><a href="https://docs.un.org/es/A/RES/80/58">Resolución 80/58 de la Asamblea General</a> · La IA en el ámbito militar, 1 de diciembre de 2025</li>
+      <li><a href="https://docs.un.org/es/A/RES/78/241">Resolución 78/241 de la Asamblea General</a> · Sistemas de armas autónomos letales, 22 de diciembre de 2023</li>
+      <li><a href="https://docs.un.org/es/CCW/MSP/2019/9">Principios rectores sobre sistemas de armas autónomos letales</a> · CCW/MSP/2019/9, anexo III</li>
+      <li><a href="https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2026)/CCW-GGE.1-2026-3-Advance_copy.pdf">Informe final del Grupo de Expertos Gubernamentales</a> · CCW/GGE.1/2026/3, 4 de septiembre de 2026 (en inglés)</li>
+      <li><a href="https://docs.un.org/es/A/RES/56/83">Artículos sobre la responsabilidad del Estado por hechos internacionalmente ilícitos</a> · anexo de la resolución 56/83, 2001</li>
+      <li><a href="https://boe.es/boe/dias/1994/04/14/pdfs/A11384-11393.pdf">Convención sobre Ciertas Armas Convencionales (1980)</a> · instrumento de ratificación de España, BOE de 14 de abril de 1994</li>
+    </ul>
+    <h3>Otras regiones</h3>
+    <ul class="lista fuentes">
+      <li><a href="https://asean.org/wp-content/uploads/2025/02/JS-ON-COOPERATION-IN-THE-FIELD-OF-AI-IN-THE-DEFENCE-SECTOR.pdf">Declaración de los ministros de Defensa de la ASEAN sobre la IA en el sector de la defensa</a> · 26 de febrero de 2025 (en inglés)</li>
+      <li><a href="https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Sierra_Leone-EN.pdf">Contribución de Sierra Leona con el Comunicado de Freetown de la CEDEAO</a> · 2024 (en inglés)</li>
+      <li><a href="https://www.hrw.org/news/2023/03/06/latin-america-and-caribbean-nations-rally-against-autonomous-weapons-systems">Comunicado de Belén y posición latinoamericana</a> · Human Rights Watch, marzo de 2023</li>
+      <li><a href="https://lieber.westpoint.edu/compliance-by-design-iii-loac-chinas-autonomous-weapons-development/">Posición de China sobre las armas autónomas</a> · Lieber Institute, West Point</li>
+    </ul>
+    <h3>Palantir y contexto del sector</h3>
+    <ul class="lista fuentes">
+      <li><a href="https://en.wikipedia.org/wiki/Palantir_Technologies">Palantir Technologies</a> · Wikipedia (fundación, plataformas y clientes)</li>
+      <li><a href="https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2023/02/rs20230216_1bvr154719.html">Sentencia del Tribunal Constitucional Federal alemán de 16 de febrero de 2023 (1 BvR 1547/19, 1 BvR 2634/20)</a> · hessenDATA y Gotham, apartados 7 y 12 (en alemán)</li>
+      <li><a href="https://defensescoop.com/2025/04/14/nato-palantir-maven-smart-system-contract/">La OTAN adquiere Maven Smart System NATO de Palantir</a> · DefenseScoop, 14 de abril de 2025</li>
+      <li><a href="https://www.airport-technology.com/news/airbus-skywise-platform/">Skywise, la plataforma de Airbus basada en Foundry de Palantir</a> · Airport Technology, 20 de junio de 2019</li>
+      <li><a href="https://sites.prh.com/technologicalrepublicpressrelease">The Technological Republic</a> · Alexander C. Karp y Nicholas W. Zamiska, Crown, febrero de 2025</li>
+      <li><a href="https://defensescoop.com/2024/05/29/palantir-480-million-army-contract-maven-smart-system-artificial-intelligence">Contrato de 480 millones de dólares del Ejército de EE. UU. con Palantir para Maven Smart System</a> · DefenseScoop, mayo de 2024</li>
+      <li><a href="https://www.munich-startup.de/news/helsing-secures-additional-600-million-euros">Helsing capta 600 millones de euros</a> · Munich Startup, junio de 2025</li>
+    </ul>
+  </section>
+  <p class="pie">Informe elaborado a partir del proyecto «El vacío legal de la IA militar», una aplicación que verifica cada cita contra el texto oficial. Apoyo al análisis jurídico, no un dictamen. Los hechos sobre Palantir proceden de las fuentes públicas citadas.</p>
+</main>

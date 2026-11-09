@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 CARPETA_LEGISLACION = Path(__file__).parent / "legislacion"
 NORMAS = json.loads((CARPETA_LEGISLACION / "normas.json").read_text(encoding="utf-8"))
 
-ClaveNorma = Literal["RIA", "PA1", "CCE", "OMN", "ER", "CP", "PC"]
+ClaveNorma = Literal["RIA", "PA1", "CCE", "OMN", "ER", "CP", "PC", "CNU", "CDI", "AG78", "AG79", "AG80", "CCW19"]
 PREFIJOS = {"articulo": "art", "considerando": "cons", "anexo": "anexo"}
 # La parte inicial de cada norma. En el Protocolo I del BOE incluye las declaraciones de España al ratificarlo
 NOMBRE_PREAMBULO = {"PA1": "declaraciones de España en el instrumento de ratificación", "RIA": "parte expositiva"}
@@ -26,8 +26,11 @@ NOMBRE_PREAMBULO = {"PA1": "declaraciones de España en el instrumento de ratifi
 class Cita(BaseModel):
     norma: ClaveNorma = Field(description="RIA = Reglamento de IA; PA1 = Protocolo Adicional I; "
                                           "CCE = Convenio Marco del Consejo de Europa; OMN = Ómnibus digital sobre IA; "
-                                          "ER = Estatuto de Roma; CP = Código Penal; PC = Posición Común 2008/944/PESC")
-    tipo: Literal["articulo", "considerando", "anexo", "preambulo"]
+                                          "ER = Estatuto de Roma; CP = Código Penal; PC = Posición Común 2008/944/PESC; "
+                                          "CNU = Carta de la ONU; CDI = Artículos sobre responsabilidad del Estado; "
+                                          "AG78, AG79, AG80 = resoluciones 78/241, 79/239 y 80/58 de la Asamblea "
+                                          "General; CCW19 = principios rectores de 2019 sobre armas autónomas")
+    tipo: Literal["articulo", "considerando", "anexo", "preambulo", "documento"]
     numero: str = Field(description="Número del artículo o considerando ('14', '24'), del anexo en romanos ('III'), "
                                     "o cadena vacía para el preámbulo")
     apartado: str = Field(description="Apartado o punto numerado ('5'), o cadena vacía si no tiene o se cita entero")
@@ -36,7 +39,9 @@ class Cita(BaseModel):
 
     @property
     def unidad(self) -> str:
-        return "preambulo" if self.tipo == "preambulo" else f"{PREFIJOS[self.tipo]}-{self.numero}"
+        if self.tipo in ("preambulo", "documento"):
+            return "preambulo" if self.tipo == "preambulo" else "texto"
+        return f"{PREFIJOS[self.tipo]}-{self.numero}"
 
     @property
     def referencia(self) -> str:
@@ -48,17 +53,33 @@ class Cita(BaseModel):
         elif self.tipo == "anexo":
             ref = f"anexo {self.numero}" + (f", punto {self.apartado}" if self.apartado else "")
             ref += f", letra {letra}" if letra else ""
+        elif self.tipo == "documento":
+            # Documentos de la ONU: se guardan enteros; el párrafo se muestra pero no se comprueba por separado
+            ref = (f"párr. {self.apartado}" if self.apartado else "") + (f".{letra}" if letra else "")
+            return f"{NORMAS[self.norma]['abreviatura']}" + (f", {ref}" if ref else "")
         elif self.tipo == "considerando":
             ref = f"considerando {self.numero}"
         else:
             ref = NOMBRE_PREAMBULO.get(self.norma, "preámbulo")
-        return f"{ref} del {NORMAS[self.norma]['abreviatura']}"
+        abreviatura = NORMAS[self.norma]["abreviatura"]
+        return f"{ref} {_preposicion(abreviatura)} {abreviatura}"
+
+
+def _preposicion(abreviatura: str) -> str:
+    """«del Reglamento», «de la Carta», «de los Artículos»."""
+    if abreviatura.startswith(("Carta", "Posición", "Resolución")):
+        return "de la"
+    return "de los" if abreviatura.startswith("Artículos") else "del"
 
 
 def cita(norma: str, referencia: str, texto: str) -> Cita:
     """Atajo para escribir citas en el código: cita("RIA", "art. 14.5", "...") o cita("RIA", "anexo III.5.d", ...)."""
     if referencia == "preambulo":
         return Cita(norma=norma, tipo="preambulo", numero="", apartado="", letra="", texto=texto)
+    if referencia.startswith("párr. ") or referencia == "documento":
+        partes = referencia.removeprefix("párr. ").split(".") if referencia != "documento" else ["", ""]
+        return Cita(norma=norma, tipo="documento", numero="", apartado=partes[0],
+                    letra=partes[1] if len(partes) > 1 else "", texto=texto)
     tipo, resto = referencia.split(" ", 1)
     partes = resto.split(".")
     tipo = {"art.": "articulo", "cons.": "considerando", "anexo": "anexo"}[tipo]
@@ -155,7 +176,7 @@ def _verificar(norma: str, unidad: str, apartado: str, texto: str) -> Verificaci
     fragmento = _normalizar(texto).strip(' ."')
     if not fragmento or fragmento not in completo:
         return Verificacion("no_encontrada")
-    if apartado and fragmento not in apartados.get(apartado, ""):
+    if apartado and unidad != "texto" and fragmento not in apartados.get(apartado, ""):
         return Verificacion("otro_apartado")
     aviso = ""
     if norma == "RIA" and unidad in MODIFICACIONES_OMNIBUS:

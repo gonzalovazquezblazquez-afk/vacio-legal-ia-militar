@@ -100,6 +100,13 @@ BOE (HTML y PDF del DOUE) ──► legislacion/descargar_textos.py ──► no
 | `verificar_citas.py` | Comprueba todas las citas y los resultados de los casos; termina con error si algo falla |
 | `fuentes/` | Fuente DejaVu Sans para el PDF (licencia en `fuentes/LICENSE-DejaVu.txt`) |
 
+## Informe y publicación
+
+- [`docs/informe_investigacion.html`](docs/informe_investigacion.html): informe de investigación en tres partes (la carencia de la regulación, la actuación de la ONU, la UE y otras regiones, y el caso Palantir con la defensa que haría un jurista de la empresa ante las organizaciones internacionales). Sus citas se han comprobado con el mismo verificador.
+- [`linkedin/`](linkedin/): documento de 12 páginas para LinkedIn (`vacio_legal_ia_militar_linkedin.pdf`, generado con `crear_carrusel.py`), textos de los posts y créditos de las imágenes.
+
+Las fuentes de la ONU (Carta, resoluciones 78/241, 79/239 y 80/58 de la Asamblea General, principios rectores de 2019 sobre armas autónomas y Artículos sobre responsabilidad del Estado) también están en `normas.json` y en el verificador.
+
 ## Instalación
 
 Necesitas Python 3.13.
